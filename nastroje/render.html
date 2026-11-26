@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>STRUTTURA – pečení obrázků ze shaderu</title>
+<style>body{margin:0;background:#111}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script src="../assets/podlaha.js"></script>
+<script src="../assets/uvod.js"></script>
+<script>
+  // Volá se z nastroje/pec.mjs: window.pec({w,h,...stav}) vykreslí jeden snímek a vrátí dataURL.
+  window.pec = function (o) {
+    var c = document.getElementById('c');
+    c.width = o.w; c.height = o.h;
+    var old = c; var n = old.cloneNode(); old.replaceWith(n); n.id = 'c';
+    var f = STRUTTURA_podlaha.create(n, Object.assign({ keep: true }, o));
+    if (!f) return null;
+    f.draw();
+    return n.toDataURL('image/png');
+  };
+  // Záložní obrázek úvodu B (pohled shora) ze shaderu assets/uvod.js.
+  window.pecUvod = function (o) {
+    var old = document.getElementById('c'); var n = old.cloneNode(); old.replaceWith(n); n.id = 'c';
+    n.width = o.w; n.height = o.h;
+    var f = STRUTTURA_uvod.create(n, Object.assign({ keep: true, varianta: 'b' }, o));
+    if (!f) return null;
+    f.draw();
+    return n.toDataURL('image/png');
+  };
+</script>

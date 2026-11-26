@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STRUTTURA | Lité podlahy: epoxidové, polyuretanové a metalické, Brno</title>
+<meta name="description" content="Epoxidové, polyuretanové a metalické lité podlahy pro domy, byty, showroomy a garáže. Připravíme podklad, navrhneme skladbu a předáme hotovou podlahu. Brno a okolí.">
+<meta name="theme-color" content="#2B2427">
+<!-- PROTOTYP: před spuštěním doplnit skutečnou doménu do canonical, og:url a JSON-LD -->
+<link rel="canonical" href="https://struttura.cz/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:site_name" content="STRUTTURA">
+<meta property="og:title" content="STRUTTURA | Podlaha z jednoho kusu">
+<meta property="og:description" content="Epoxidové, polyuretanové a metalické lité podlahy. Připravíme podklad, navrhneme skladbu a předáme hotovou podlahu.">
+<meta property="og:url" content="https://struttura.cz/">
+<meta property="og:image" content="https://struttura.cz/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="STRUTTURA: Podlaha z jednoho kusu. Ilustrace lité metalické podlahy.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow"><!-- PROTOTYP: po spuštění odstranit -->
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styl.css">
+<!-- Úvod má dvě varianty k výběru: výchozí A (interiér), ?hero=b (pohled shora). Po výběru druhou smazat. -->
+<script>document.documentElement.classList.add('js');document.documentElement.dataset.hero=/[?&]hero=b\b/.test(location.search)?'b':'a'</script>
+<!-- Strukturovaná data: jen údaje, které jsou na stránce. Telefon, adresa a IČO se doplní, až budou známé. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HomeAndConstructionBusiness",
+      "@id": "https://struttura.cz/#firma",
+      "name": "STRUTTURA",
+      "url": "https://struttura.cz/",
+      "description": "Epoxidové, polyuretanové a metalické lité podlahy pro domy, byty, showroomy a garáže.",
+      "email": "info@struttura.cz",
+      "address": { "@type": "PostalAddress", "addressLocality": "Brno", "addressCountry": "CZ" },
+      "areaServed": [ { "@type": "City", "name": "Brno" }, { "@type": "Country", "name": "Česko" } ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Lité podlahy",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Epoxidová podlaha" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Polyuretanová podlaha" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Metalická podlaha" } }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://struttura.cz/#web",
+      "name": "STRUTTURA",
+      "url": "https://struttura.cz/",
+      "inLanguage": "cs",
+      "publisher": { "@id": "https://struttura.cz/#firma" }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skok" href="#obsah">Přeskočit na obsah</a>
+
+<header class="hlava" id="hlava">
+  <div class="obal hlava__in">
+    <a class="logo" href="#uvod" aria-label="STRUTTURA, na začátek stránky"><span></span></a>
+    <nav class="menu" id="menu" aria-label="Hlavní">
+      <a href="#podlahy">Podlahy</a>
+      <a href="#skladba">Skladba</a>
+      <a href="#postup">Postup</a>
+      <a href="#realizace">Realizace</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="hlava__tel zast" href="tel:+420000000000" title="Zástupný údaj">+420 000 000 000</a>
+    <a class="tl tl--obrys hlava__cta" href="#kontakt">Poptat realizaci</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Otevřít menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="obsah">
+
+<!-- ÚVOD -->
+<section class="uvod" id="uvod">
+  <div class="uvod__scena" aria-hidden="true">
+    <canvas id="podlaha"></canvas>
+  </div>
+  <div class="obal uvod__in">
+    <div class="uvod__text">
+      <h1>Podlaha <br>z&nbsp;jednoho kusu.</h1>
+      <p class="uvod__perex">Epoxidové, polyuretanové a metalické lité podlahy pro domy, byty, showroomy a garáže. Připravíme podklad, navrhneme skladbu a předáme hotovou podlahu.</p>
+      <div class="uvod__akce">
+        <a class="tl tl--plny" href="#kontakt">Poptat realizaci</a>
+        <a class="odkaz" href="#podlahy">Typy podlah</a>
+      </div>
+    </div>
+    <form class="odstin" id="odstin" aria-label="Odstín metalické podlahy v ukázce">
+      <fieldset>
+        <legend>Nalijte si odstín</legend>
+        <div class="odstin__volby">
+          <label><input type="radio" name="odstin" value="grafit" checked><span>Grafit<i style="--c:rgba(27,23,26,.35)"></i></span></label>
+          <label><input type="radio" name="odstin" value="perla"><span>Perla<i style="--c:rgba(226,223,219,.8)"></i></span></label>
+          <label><input type="radio" name="odstin" value="kour"><span>Kouř<i style="--c:rgba(122,98,90,.6)"></i></span></label>
+        </div>
+      </fieldset>
+    </form>
+  </div>
+</section>
+
+<!-- TYPY PODLAH -->
+<section class="sekce sekce--krida" id="podlahy">
+  <div class="obal">
+    <div class="zahlavi">
+      <h2>Vyberte povrch <br>podle provozu.</h2>
+      <p>Každý systém skládáme podle podkladu a zátěže. Rozdíl uvidíte na fyzických vzorcích, které přivezeme na prohlídku.</p>
+    </div>
+    <div class="typy">
+      <article class="typ">
+        <div class="obr obr--lesk" data-lesk><img src="assets/img/typ-epoxid.webp" srcset="assets/img/typ-epoxid-m.webp 560w, assets/img/typ-epoxid.webp 960w" sizes="(max-width: 860px) 100vw, 30vw" width="960" height="1200" alt="Ilustrace: lesklá šedá epoxidová podlaha v garáži" loading="lazy"><span class="lesk"></span></div>
+        <h3>Epoxidová podlaha</h3>
+        <p>Tvrdý, chemicky odolný povrch, který snese pojezd auta, olej i čisticí prostředky. Lesk nebo mat v odstínech RAL.</p>
+        <p class="typ__kam">Garáže, dílny, sklady, technické místnosti</p>
+      </article>
+      <article class="typ">
+        <div class="obr"><img src="assets/img/typ-polyuretan.webp" srcset="assets/img/typ-polyuretan-m.webp 560w, assets/img/typ-polyuretan.webp 960w" sizes="(max-width: 860px) 100vw, 30vw" width="960" height="1200" alt="Ilustrace: matná světlá polyuretanová podlaha v obývacím pokoji" loading="lazy"></div>
+        <h3>Polyuretanová podlaha</h3>
+        <p>Pružnější a tišší na chůzi než epoxid, příjemná na dotek. Se světlostálým lakem nežloutne ani u&nbsp;oken.</p>
+        <p class="typ__kam">Byty, kanceláře, obchody, ordinace</p>
+      </article>
+      <article class="typ">
+        <div class="obr obr--lesk" data-lesk><img src="assets/img/typ-metalika.webp" srcset="assets/img/typ-metalika-m.webp 560w, assets/img/typ-metalika.webp 960w" sizes="(max-width: 860px) 100vw, 30vw" width="960" height="1200" alt="Ilustrace: tmavá metalická podlaha s kresbou tekutého kovu" loading="lazy"><span class="lesk"></span></div>
+        <h3>Metalická podlaha</h3>
+        <p>Epoxid s metalickými pigmenty vytváří hloubku a pohyb jako tekutý kov. Žádné dvě podlahy nejsou stejné.</p>
+        <p class="typ__kam">Obytné prostory, showroomy, recepce, bary</p>
+      </article>
+    </div>
+    <div class="rez" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="pripravujeme"><strong>Připravujeme</strong> <span>Samonivelační stěrky, anhydritové potěry a podlahové vytápění.</span></p>
+  </div>
+</section>
+
+<!-- SKLADBA -->
+<section class="sekce sekce--hlubina" id="skladba">
+  <div class="obal">
+    <div class="zahlavi">
+      <h2>Co je pod povrchem.</h2>
+      <p>Vzhled podlahy vidíte hned. Jak dlouho vydrží, rozhoduje příprava podkladu a vrstvy pod povrchem. Takhle vypadá skladba metalické podlahy.</p>
+    </div>
+  </div>
+  <div class="vyvrt" id="vyvrt">
+    <div class="obal vyvrt__scena">
+      <figure class="vyvrt__obr">
+        <!-- vyvrt:start -->
+<svg viewBox="0 150 560 540" role="img" aria-labelledby="vyvrt-popis">
+  <title id="vyvrt-popis">Jádrový vývrt metalickou podlahou: odspodu beton, penetrace s posypem, tmavá podkladní vrstva, metalická vrstva a uzavírací lak</title>
+  <defs>
+    <linearGradient id="vv-valec" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".4" stop-color="#fff" stop-opacity=".07"/><stop offset=".56" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".56"/></linearGradient>
+    <clipPath id="vv-c-beton"><path d="M70,370 A210 60 0 0 0 490,370 L490,620 A210 60 0 0 1 70,620 Z"/></clipPath>
+    <clipPath id="vv-c-beton-v"><ellipse cx="280" cy="370" rx="210" ry="60"/></clipPath>
+    <clipPath id="vv-c-posyp"><path d="M70,348 A210 60 0 0 0 490,348 L490,370 A210 60 0 0 1 70,370 Z"/></clipPath>
+    <clipPath id="vv-c-posyp-v"><ellipse cx="280" cy="348" rx="210" ry="60"/></clipPath>
+    <clipPath id="vv-c-metal-v"><ellipse cx="280" cy="304" rx="210" ry="60" class="vv-rozliti"/></clipPath>
+    <clipPath id="vv-c-lak-v"><ellipse cx="280" cy="294" rx="210" ry="60"/></clipPath>
+  </defs>
+  <ellipse cx="280" cy="628" rx="236" ry="66" fill="#141112"/>
+  <g class="vr" data-vrstva="1">
+    <path d="M70,370 A210 60 0 0 0 490,370 L490,620 A210 60 0 0 1 70,620 Z" fill="#8b8785"/>
+    <g clip-path="url(#vv-c-beton)"><ellipse cx="139.4" cy="615" rx="15.7" ry="12.9" transform="rotate(138.7 0 0)" fill="#aaa5a0" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="420.8" cy="501" rx="13.6" ry="10.3" transform="rotate(93.7 0 0)" fill="#77726f" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="310" cy="590.1" rx="5.3" ry="3.7" transform="rotate(9.8 0 0)" fill="#9a9693" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="315.5" cy="551.2" rx="4.3" ry="3.7" transform="rotate(161.6 0 0)" fill="#6a6563" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="249.7" cy="385.6" rx="5.2" ry="3.2" transform="rotate(161.8 0 0)" fill="#9a9693" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="265.7" cy="658.2" rx="6.6" ry="5.3" transform="rotate(75.6 0 0)" fill="#6a6563" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="442" cy="443.8" rx="8.7" ry="7.7" transform="rotate(141.1 0 0)" fill="#86817d" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="353.8" cy="558.6" rx="12.2" ry="10" transform="rotate(103.7 0 0)" fill="#77726f" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="268.7" cy="384.4" rx="11.3" ry="6.4" transform="rotate(78 0 0)" fill="#77726f" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="470.2" cy="564.8" rx="9.8" ry="5.8" transform="rotate(29.6 0 0)" fill="#bdb7b0" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="169.3" cy="647.9" rx="5" ry="3.5" transform="rotate(9.1 0 0)" fill="#9a9693" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="362.7" cy="663.7" rx="4.5" ry="4" transform="rotate(39.8 0 0)" fill="#86817d" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="158.9" cy="494.2" rx="6.1" ry="3.5" transform="rotate(104.6 0 0)" fill="#aaa5a0" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="410.9" cy="402.6" rx="4.7" ry="4.3" transform="rotate(11.7 0 0)" fill="#77726f" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="358.6" cy="545.9" rx="14.3" ry="13.1" transform="rotate(105.1 0 0)" fill="#77726f" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="248.1" cy="590.8" rx="14" ry="8.1" transform="rotate(97.3 0 0)" fill="#aaa5a0" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="239.2" cy="403.7" rx="11.6" ry="9.1" transform="rotate(108.5 0 0)" fill="#aaa5a0" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="474.6" cy="543.7" rx="4" ry="3.1" transform="rotate(16.3 0 0)" fill="#aaa5a0" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="233.7" cy="559.1" rx="12.3" ry="6.9" transform="rotate(28.6 0 0)" fill="#86817d" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="221.1" cy="433.4" rx="7.8" ry="6" transform="rotate(86 0 0)" fill="#6a6563" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="217.9" cy="589.5" rx="11.7" ry="8.9" transform="rotate(70 0 0)" fill="#6a6563" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="329.8" cy="579.1" rx="14.5" ry="12" transform="rotate(61.6 0 0)" fill="#77726f" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="267.4" cy="584.7" rx="5.8" ry="4.5" transform="rotate(167.4 0 0)" fill="#9a9693" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="206.3" cy="401.5" rx="4.3" ry="3.2" transform="rotate(101.7 0 0)" fill="#bdb7b0" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="255" cy="475.9" rx="9" ry="8.2" transform="rotate(125 0 0)" fill="#6a6563" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="460.6" cy="497.1" rx="9.3" ry="5.6" transform="rotate(71.9 0 0)" fill="#86817d" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="144.8" cy="411.1" rx="6" ry="3.8" transform="rotate(6.9 0 0)" fill="#bdb7b0" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="351.4" cy="521.1" rx="6.3" ry="4.4" transform="rotate(72.7 0 0)" fill="#77726f" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="466" cy="600.8" rx="10.2" ry="6.5" transform="rotate(137.9 0 0)" fill="#86817d" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="477.2" cy="653.1" rx="11.2" ry="6.3" transform="rotate(139.5 0 0)" fill="#77726f" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="126" cy="481.8" rx="10.8" ry="7.2" transform="rotate(102.7 0 0)" fill="#86817d" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="202.5" cy="503.9" rx="13.3" ry="8.5" transform="rotate(111.8 0 0)" fill="#9a9693" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="276.3" cy="618.7" rx="15.5" ry="11.8" transform="rotate(73.7 0 0)" fill="#86817d" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="152.1" cy="461.1" rx="13.3" ry="12.3" transform="rotate(90 0 0)" fill="#86817d" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="456.7" cy="492.5" rx="5.8" ry="3.3" transform="rotate(18.2 0 0)" fill="#86817d" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="333.7" cy="643.2" rx="14.4" ry="9.1" transform="rotate(23.3 0 0)" fill="#86817d" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="244.3" cy="637.2" rx="15.4" ry="12.1" transform="rotate(86 0 0)" fill="#6a6563" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="189.7" cy="510.2" rx="13.4" ry="7.8" transform="rotate(46.4 0 0)" fill="#86817d" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="436.9" cy="433.3" rx="10.2" ry="5.7" transform="rotate(65.6 0 0)" fill="#86817d" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="198.1" cy="612.6" rx="6.9" ry="6" transform="rotate(163.9 0 0)" fill="#86817d" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="275.5" cy="566.3" rx="12.4" ry="9.9" transform="rotate(43 0 0)" fill="#9a9693" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="105.5" cy="599.1" rx="16.7" ry="12.6" transform="rotate(58.4 0 0)" fill="#77726f" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="319.2" cy="648.4" rx="12.6" ry="8.9" transform="rotate(149.5 0 0)" fill="#bdb7b0" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="124.7" cy="463.4" rx="9.8" ry="8.1" transform="rotate(179.7 0 0)" fill="#9a9693" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="221.9" cy="546.4" rx="11" ry="7.6" transform="rotate(59.2 0 0)" fill="#77726f" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="357" cy="455" rx="11.1" ry="7.9" transform="rotate(139.7 0 0)" fill="#6a6563" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="351.5" cy="532.7" rx="14.3" ry="10.2" transform="rotate(39.9 0 0)" fill="#bdb7b0" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="139.3" cy="671.4" rx="4.8" ry="3.9" transform="rotate(156.2 0 0)" fill="#86817d" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="354.9" cy="594.6" rx="9.8" ry="6.8" transform="rotate(29 0 0)" fill="#86817d" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="353.3" cy="544.9" rx="14.7" ry="10" transform="rotate(110.2 0 0)" fill="#bdb7b0" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="363.4" cy="641.8" rx="6.5" ry="4.8" transform="rotate(73.2 0 0)" fill="#bdb7b0" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="235.3" cy="603.7" rx="6.2" ry="5.6" transform="rotate(15.9 0 0)" fill="#6a6563" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="407.8" cy="573.8" rx="11.8" ry="7.3" transform="rotate(23.6 0 0)" fill="#86817d" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="364.1" cy="394.4" rx="4.5" ry="4" transform="rotate(148.3 0 0)" fill="#9a9693" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="452.2" cy="442.3" rx="13.5" ry="10.4" transform="rotate(19.7 0 0)" fill="#9a9693" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="86.1" cy="624.3" rx="15.9" ry="14.6" transform="rotate(127.7 0 0)" fill="#9a9693" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="78.7" cy="488.7" rx="7.2" ry="4.1" transform="rotate(6.8 0 0)" fill="#aaa5a0" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="97.1" cy="659.7" rx="14.1" ry="8.6" transform="rotate(146.6 0 0)" fill="#86817d" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="472.9" cy="403.3" rx="12.2" ry="8.3" transform="rotate(105.4 0 0)" fill="#aaa5a0" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="467.8" cy="531" rx="11.9" ry="10.4" transform="rotate(171.2 0 0)" fill="#77726f" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="348.7" cy="670" rx="11.7" ry="8.4" transform="rotate(110.8 0 0)" fill="#86817d" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="301.6" cy="574" rx="11.8" ry="6.8" transform="rotate(86.7 0 0)" fill="#bdb7b0" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="441.9" cy="581" rx="7.3" ry="4.4" transform="rotate(142.2 0 0)" fill="#9a9693" style="transform-box:fill-box;transform-origin:center"/><ellipse cx="442.6" cy="393" rx="14" ry="7.9" transform="rotate(131.4 0 0)" fill="#9a9693" style="transform-box:fill-box;transform-origin:center"/><circle cx="326.4" cy="427.4" r="0.8" fill="#5c5758"/><circle cx="442.9" cy="382.5" r="1" fill="#4d494a"/><circle cx="191.2" cy="455.9" r="1.4" fill="#5c5758"/><circle cx="109.8" cy="669.4" r="1.3" fill="#4d494a"/><circle cx="349.6" cy="412.2" r="1.7" fill="#4d494a"/><circle cx="457.1" cy="653.6" r="1.4" fill="#3f3b3c"/><circle cx="97.9" cy="558" r="1.2" fill="#5c5758"/><circle cx="255.9" cy="518.3" r="0.8" fill="#3f3b3c"/><circle cx="183.3" cy="374.3" r="1.1" fill="#3f3b3c"/><circle cx="324.9" cy="568.3" r="1.5" fill="#5c5758"/><circle cx="98.6" cy="489" r="1.2" fill="#4d494a"/><circle cx="423.4" cy="446.1" r="1.3" fill="#3f3b3c"/><circle cx="363.2" cy="452.6" r="1" fill="#5c5758"/><circle cx="330.4" cy="431" r="1.5" fill="#4d494a"/><circle cx="281" cy="486.2" r="1.1" fill="#3f3b3c"/><circle cx="393.7" cy="399.4" r="0.8" fill="#3f3b3c"/><circle cx="350.9" cy="496.2" r="1.3" fill="#4d494a"/><circle cx="254.4" cy="666.8" r="0.6" fill="#3f3b3c"/><circle cx="116.2" cy="663.6" r="1.5" fill="#5c5758"/><circle cx="432.7" cy="475.9" r="0.7" fill="#3f3b3c"/><circle cx="85.1" cy="489.8" r="0.8" fill="#3f3b3c"/><circle cx="302.8" cy="647.8" r="1.7" fill="#4d494a"/><circle cx="303.9" cy="374.2" r="1.6" fill="#3f3b3c"/><circle cx="202.7" cy="647.1" r="1.2" fill="#3f3b3c"/><circle cx="334.5" cy="420.7" r="0.7" fill="#4d494a"/><circle cx="111.5" cy="659.2" r="0.8" fill="#4d494a"/><circle cx="205.2" cy="390.4" r="1.3" fill="#4d494a"/><circle cx="99" cy="596" r="1" fill="#3f3b3c"/><circle cx="190.6" cy="521.9" r="0.9" fill="#5c5758"/><circle cx="281.3" cy="611.1" r="1" fill="#3f3b3c"/><circle cx="208.5" cy="402.5" r="1" fill="#5c5758"/><circle cx="336.3" cy="375.7" r="1.6" fill="#3f3b3c"/><circle cx="424.4" cy="572.1" r="1.3" fill="#4d494a"/><circle cx="114.2" cy="459.7" r="1" fill="#5c5758"/><circle cx="341.3" cy="607.3" r="1.1" fill="#3f3b3c"/><circle cx="125.6" cy="478.6" r="0.7" fill="#3f3b3c"/><circle cx="355.6" cy="642.1" r="0.8" fill="#3f3b3c"/><circle cx="77.7" cy="465.1" r="1.6" fill="#5c5758"/><circle cx="395.4" cy="614.8" r="1.2" fill="#3f3b3c"/><circle cx="363.8" cy="431.5" r="1.1" fill="#5c5758"/><circle cx="355.3" cy="394.4" r="1" fill="#5c5758"/><circle cx="440.6" cy="444.2" r="1" fill="#3f3b3c"/><circle cx="243.9" cy="628.4" r="0.9" fill="#3f3b3c"/><circle cx="444.7" cy="522.7" r="1.2" fill="#5c5758"/><circle cx="296.5" cy="616.5" r="1.5" fill="#5c5758"/><circle cx="401.2" cy="623.6" r="1.3" fill="#3f3b3c"/><circle cx="168" cy="477.9" r="1" fill="#3f3b3c"/><circle cx="375.8" cy="428.8" r="1.1" fill="#5c5758"/><circle cx="454.7" cy="436" r="1.6" fill="#4d494a"/><circle cx="382.5" cy="447.3" r="0.8" fill="#5c5758"/><circle cx="74.6" cy="650.1" r="0.9" fill="#3f3b3c"/><circle cx="155.4" cy="444.3" r="1.2" fill="#4d494a"/><circle cx="419.1" cy="524.8" r="1" fill="#3f3b3c"/><circle cx="356.4" cy="438.9" r="0.8" fill="#4d494a"/><circle cx="430.1" cy="430.4" r="0.7" fill="#3f3b3c"/><circle cx="283.2" cy="569.8" r="1" fill="#4d494a"/><circle cx="354.4" cy="663.6" r="0.7" fill="#4d494a"/><circle cx="149.7" cy="535.3" r="0.7" fill="#3f3b3c"/><circle cx="158.8" cy="614.1" r="1.6" fill="#3f3b3c"/><circle cx="175.9" cy="521.5" r="1.2" fill="#4d494a"/><circle cx="211.4" cy="577.1" r="0.8" fill="#4d494a"/><circle cx="373.2" cy="395.8" r="1.6" fill="#4d494a"/><circle cx="109.5" cy="452.2" r="1.5" fill="#4d494a"/><circle cx="86.5" cy="604.4" r="1.6" fill="#5c5758"/><circle cx="411.9" cy="601.1" r="1.7" fill="#4d494a"/><circle cx="145" cy="523.5" r="0.9" fill="#3f3b3c"/><circle cx="212.1" cy="605" r="1.3" fill="#5c5758"/><circle cx="436.4" cy="643" r="1.7" fill="#5c5758"/><circle cx="316.3" cy="464.2" r="1.6" fill="#3f3b3c"/><circle cx="358.3" cy="538.1" r="0.9" fill="#3f3b3c"/><circle cx="431.8" cy="487.6" r="1.2" fill="#5c5758"/><circle cx="72.1" cy="604.5" r="1.1" fill="#4d494a"/><circle cx="276.7" cy="595.6" r="0.6" fill="#3f3b3c"/><circle cx="127" cy="550.7" r="1.1" fill="#5c5758"/><circle cx="243.6" cy="423.3" r="1.2" fill="#5c5758"/><circle cx="77.8" cy="502.1" r="1.2" fill="#5c5758"/><circle cx="192.7" cy="440.9" r="1.7" fill="#5c5758"/><circle cx="435.7" cy="474.2" r="1.2" fill="#4d494a"/><circle cx="311.1" cy="406.4" r="0.9" fill="#5c5758"/><circle cx="287.9" cy="456.2" r="1.2" fill="#3f3b3c"/><circle cx="413.8" cy="393" r="0.8" fill="#5c5758"/><circle cx="161.3" cy="580.2" r="1.5" fill="#4d494a"/><circle cx="234.1" cy="409.3" r="1.3" fill="#4d494a"/><circle cx="394.8" cy="454.4" r="1.3" fill="#3f3b3c"/><circle cx="135.6" cy="434.5" r="1.7" fill="#4d494a"/><circle cx="249" cy="606.2" r="1.3" fill="#5c5758"/><circle cx="187.6" cy="533.3" r="1.5" fill="#3f3b3c"/><circle cx="339.1" cy="582.8" r="0.7" fill="#3f3b3c"/><circle cx="117.3" cy="380.2" r="1.4" fill="#4d494a"/><circle cx="360.5" cy="576.8" r="1.7" fill="#3f3b3c"/></g>
+    <path d="M70,370 A210 60 0 0 0 490,370 L490,620 A210 60 0 0 1 70,620 Z" fill="url(#vv-valec)"/>
+    <ellipse cx="280" cy="370" rx="210" ry="60" fill="#95918f"/>
+    <g clip-path="url(#vv-c-beton-v)"><ellipse cx="418.3" cy="363.5" rx="6.4" ry="1.8" fill="#b7b1ab"/><ellipse cx="144.3" cy="364.8" rx="5.4" ry="1.4" fill="#a6a19d"/><ellipse cx="448.3" cy="342.2" rx="9.4" ry="2.5" fill="#827d7a"/><ellipse cx="119.4" cy="390.9" rx="10.5" ry="2.2" fill="#827d7a"/><ellipse cx="370.1" cy="346.3" rx="7" ry="1.7" fill="#b7b1ab"/><ellipse cx="241.4" cy="373.1" rx="8" ry="2.1" fill="#b7b1ab"/><ellipse cx="87.6" cy="369.5" rx="15.4" ry="4.5" fill="#c2bcb5"/><ellipse cx="350.7" cy="346.6" rx="10.9" ry="2.5" fill="#a6a19d"/><ellipse cx="449.7" cy="376.7" rx="10.4" ry="2.4" fill="#b7b1ab"/><ellipse cx="407" cy="411.6" rx="9.9" ry="2.2" fill="#a6a19d"/><ellipse cx="279.7" cy="338.1" rx="13.8" ry="2.9" fill="#827d7a"/><ellipse cx="121.7" cy="340.4" rx="9.4" ry="2.3" fill="#c2bcb5"/><ellipse cx="210.1" cy="394.4" rx="14.4" ry="3.5" fill="#827d7a"/><ellipse cx="151.2" cy="411.8" rx="15" ry="3.7" fill="#827d7a"/><ellipse cx="390.5" cy="339.1" rx="10.5" ry="2.2" fill="#a6a19d"/><ellipse cx="372.2" cy="416.7" rx="8.5" ry="2.2" fill="#b7b1ab"/><ellipse cx="328.6" cy="345.2" rx="12.7" ry="3.1" fill="#a6a19d"/><ellipse cx="381.4" cy="336.3" rx="6.9" ry="1.6" fill="#827d7a"/><ellipse cx="319.9" cy="413" rx="15" ry="3.8" fill="#b7b1ab"/><ellipse cx="388.7" cy="327.3" rx="8.1" ry="1.9" fill="#b7b1ab"/><ellipse cx="146.7" cy="402" rx="14.1" ry="3" fill="#b7b1ab"/><ellipse cx="260.6" cy="348" rx="12" ry="2.9" fill="#b7b1ab"/><ellipse cx="189.4" cy="391.6" rx="11.5" ry="2.6" fill="#c2bcb5"/><ellipse cx="350.2" cy="335.6" rx="11.9" ry="2.4" fill="#a6a19d"/><ellipse cx="220.1" cy="360.1" rx="14.3" ry="4" fill="#b7b1ab"/><ellipse cx="300.4" cy="398.4" rx="11.3" ry="2.7" fill="#b7b1ab"/><ellipse cx="378.4" cy="366.2" rx="12.2" ry="2.8" fill="#c2bcb5"/><ellipse cx="327.4" cy="335.2" rx="14.8" ry="3.5" fill="#827d7a"/><ellipse cx="367.3" cy="326.4" rx="15.6" ry="4.3" fill="#a6a19d"/><ellipse cx="358.2" cy="371.9" rx="9.7" ry="2.2" fill="#a6a19d"/><ellipse cx="143.5" cy="354.6" rx="6.9" ry="1.8" fill="#b7b1ab"/><ellipse cx="291.5" cy="422.4" rx="5.6" ry="1.5" fill="#a6a19d"/><ellipse cx="158.9" cy="357" rx="10.8" ry="2.6" fill="#827d7a"/><ellipse cx="356.7" cy="362.7" rx="15.6" ry="3.4" fill="#b7b1ab"/><ellipse cx="255.1" cy="352.6" rx="5.7" ry="1.2" fill="#827d7a"/><ellipse cx="161.8" cy="337" rx="10.4" ry="2.7" fill="#b7b1ab"/><ellipse cx="281.4" cy="315.7" rx="9.2" ry="2.2" fill="#c2bcb5"/><ellipse cx="232.8" cy="364.3" rx="7.7" ry="1.8" fill="#827d7a"/><ellipse cx="348.4" cy="354.6" rx="8.2" ry="2.3" fill="#b7b1ab"/><ellipse cx="181.7" cy="407.6" rx="7.8" ry="2.2" fill="#a6a19d"/><ellipse cx="382.5" cy="343.9" rx="10.3" ry="2.2" fill="#a6a19d"/><ellipse cx="468.8" cy="372.2" rx="9" ry="2" fill="#827d7a"/><ellipse cx="437.4" cy="399.3" rx="8.5" ry="2" fill="#c2bcb5"/><ellipse cx="448.9" cy="369.9" rx="11.9" ry="3.4" fill="#827d7a"/></g>
+  </g>
+  <g class="vr" data-vrstva="2">
+    <path d="M70,348 A210 60 0 0 0 490,348 L490,370 A210 60 0 0 1 70,370 Z" fill="#b4aba1"/>
+    <g clip-path="url(#vv-c-posyp)"><circle cx="387.8" cy="427.8" r="1.1" fill="#a39a8f"/><circle cx="421.3" cy="393" r="1.1" fill="#d6cdc1"/><circle cx="311.6" cy="402.1" r="1.6" fill="#a39a8f"/><circle cx="244.6" cy="351" r="1.4" fill="#e9e3da"/><circle cx="170.1" cy="360.9" r="1" fill="#e9e3da"/><circle cx="274.1" cy="429.3" r="1.5" fill="#d6cdc1"/><circle cx="412.9" cy="424.7" r="0.8" fill="#d6cdc1"/><circle cx="253.2" cy="421.6" r="1.6" fill="#a39a8f"/><circle cx="359.8" cy="368.8" r="1" fill="#e9e3da"/><circle cx="280.6" cy="361.2" r="1.1" fill="#d6cdc1"/><circle cx="333.1" cy="382.9" r="1.4" fill="#e9e3da"/><circle cx="476" cy="387" r="1.7" fill="#d6cdc1"/><circle cx="146.2" cy="411.4" r="1.3" fill="#e9e3da"/><circle cx="327.6" cy="380.8" r="0.7" fill="#e9e3da"/><circle cx="259" cy="381.6" r="1" fill="#d6cdc1"/><circle cx="369.9" cy="362.5" r="1.4" fill="#e9e3da"/><circle cx="90.7" cy="391.1" r="1" fill="#8f867c"/><circle cx="416.3" cy="421.8" r="1.1" fill="#d6cdc1"/><circle cx="79.9" cy="404.1" r="1.1" fill="#a39a8f"/><circle cx="315.7" cy="377" r="1.7" fill="#a39a8f"/><circle cx="421" cy="378.3" r="1.4" fill="#8f867c"/><circle cx="418.4" cy="404.3" r="1.1" fill="#e9e3da"/><circle cx="483.6" cy="418.2" r="1.2" fill="#d6cdc1"/><circle cx="97.6" cy="350.6" r="1" fill="#e9e3da"/><circle cx="212.8" cy="361.1" r="0.7" fill="#d6cdc1"/><circle cx="209.8" cy="391.6" r="0.8" fill="#d6cdc1"/><circle cx="321.1" cy="355.5" r="1.4" fill="#d6cdc1"/><circle cx="198.2" cy="390.1" r="1.3" fill="#8f867c"/><circle cx="332.6" cy="386.8" r="1" fill="#a39a8f"/><circle cx="170.8" cy="362" r="1.3" fill="#d6cdc1"/><circle cx="487.7" cy="416.7" r="1.3" fill="#a39a8f"/><circle cx="168.5" cy="387.1" r="0.8" fill="#a39a8f"/><circle cx="92.3" cy="363.7" r="1" fill="#e9e3da"/><circle cx="300.5" cy="386.8" r="0.9" fill="#a39a8f"/><circle cx="307.8" cy="381" r="1.5" fill="#a39a8f"/><circle cx="364.5" cy="353.7" r="1.1" fill="#e9e3da"/><circle cx="257.1" cy="411.1" r="0.9" fill="#8f867c"/><circle cx="250.6" cy="406.4" r="1.2" fill="#d6cdc1"/><circle cx="86" cy="401.7" r="1.1" fill="#8f867c"/><circle cx="222" cy="364.9" r="1.7" fill="#d6cdc1"/><circle cx="106" cy="415.4" r="0.9" fill="#8f867c"/><circle cx="208.7" cy="409.8" r="1.5" fill="#d6cdc1"/><circle cx="170.8" cy="427.3" r="1.6" fill="#a39a8f"/><circle cx="488.3" cy="368.6" r="1.6" fill="#d6cdc1"/><circle cx="115.7" cy="399.8" r="1.7" fill="#8f867c"/><circle cx="464.7" cy="417.7" r="0.8" fill="#8f867c"/><circle cx="360.3" cy="395.3" r="1.6" fill="#d6cdc1"/><circle cx="298.5" cy="378.5" r="0.7" fill="#a39a8f"/><circle cx="477.9" cy="360" r="1.6" fill="#d6cdc1"/><circle cx="326.8" cy="412.8" r="0.9" fill="#8f867c"/><circle cx="350.1" cy="380.8" r="1.3" fill="#a39a8f"/><circle cx="187.1" cy="407.3" r="1" fill="#d6cdc1"/><circle cx="216.3" cy="429" r="1.4" fill="#d6cdc1"/><circle cx="329.4" cy="367" r="1.1" fill="#a39a8f"/><circle cx="371.1" cy="399.1" r="0.9" fill="#d6cdc1"/><circle cx="119.7" cy="385.9" r="0.8" fill="#8f867c"/><circle cx="281.3" cy="388.2" r="1.2" fill="#a39a8f"/><circle cx="246.8" cy="396.4" r="1.1" fill="#a39a8f"/><circle cx="445.3" cy="425.1" r="1" fill="#e9e3da"/><circle cx="283.7" cy="377" r="1.2" fill="#8f867c"/><circle cx="205.9" cy="377.4" r="0.8" fill="#e9e3da"/><circle cx="229.2" cy="408.8" r="1.1" fill="#a39a8f"/><circle cx="241.8" cy="381.7" r="1.2" fill="#8f867c"/><circle cx="90.1" cy="397" r="1.1" fill="#a39a8f"/><circle cx="309.3" cy="359.9" r="1.3" fill="#8f867c"/><circle cx="115.6" cy="355.5" r="0.7" fill="#8f867c"/><circle cx="255.8" cy="358" r="1.3" fill="#d6cdc1"/><circle cx="113.5" cy="353.3" r="1.5" fill="#d6cdc1"/><circle cx="335.9" cy="429.6" r="1.3" fill="#a39a8f"/><circle cx="409.8" cy="425.1" r="1.6" fill="#8f867c"/><circle cx="117.6" cy="399.9" r="1.6" fill="#d6cdc1"/><circle cx="192.9" cy="405.4" r="0.7" fill="#e9e3da"/><circle cx="77.7" cy="374.5" r="1.6" fill="#a39a8f"/><circle cx="298.7" cy="381.1" r="1.1" fill="#8f867c"/><circle cx="103.8" cy="370.6" r="1.6" fill="#d6cdc1"/><circle cx="169.4" cy="424.2" r="1" fill="#d6cdc1"/><circle cx="269" cy="398.6" r="0.9" fill="#d6cdc1"/><circle cx="216.8" cy="371.5" r="1.5" fill="#d6cdc1"/><circle cx="213.3" cy="358" r="1.5" fill="#a39a8f"/><circle cx="312.6" cy="354.4" r="1.2" fill="#a39a8f"/><circle cx="377.5" cy="374.1" r="1.4" fill="#8f867c"/><circle cx="114.6" cy="355.8" r="0.7" fill="#e9e3da"/><circle cx="210.8" cy="423.5" r="1.1" fill="#d6cdc1"/><circle cx="329.4" cy="414.4" r="1" fill="#a39a8f"/><circle cx="113.9" cy="367" r="1.2" fill="#d6cdc1"/><circle cx="176.1" cy="422.7" r="1.2" fill="#e9e3da"/><circle cx="482.6" cy="384.2" r="1.3" fill="#d6cdc1"/><circle cx="250.3" cy="394.3" r="1" fill="#d6cdc1"/><circle cx="146.7" cy="404.3" r="1" fill="#e9e3da"/><circle cx="348.8" cy="366.2" r="1.2" fill="#e9e3da"/><circle cx="419.5" cy="390.1" r="1" fill="#d6cdc1"/><circle cx="303" cy="376.7" r="1.6" fill="#e9e3da"/><circle cx="475" cy="365.8" r="1.6" fill="#8f867c"/><circle cx="367.1" cy="378.3" r="1.2" fill="#e9e3da"/><circle cx="258.5" cy="406.3" r="0.8" fill="#d6cdc1"/><circle cx="213.4" cy="408.9" r="1.6" fill="#e9e3da"/><circle cx="459.1" cy="375.4" r="1.1" fill="#8f867c"/><circle cx="248.2" cy="413.3" r="1.5" fill="#d6cdc1"/><circle cx="297.9" cy="379.8" r="1" fill="#a39a8f"/><circle cx="228.5" cy="377.2" r="1.4" fill="#8f867c"/><circle cx="421.8" cy="353.3" r="1.6" fill="#e9e3da"/><circle cx="254.6" cy="394.2" r="1.3" fill="#d6cdc1"/><circle cx="448.4" cy="418.8" r="1.4" fill="#a39a8f"/><circle cx="259.5" cy="365.2" r="1.1" fill="#a39a8f"/><circle cx="314.1" cy="415.5" r="1.2" fill="#e9e3da"/><circle cx="195.4" cy="408.6" r="1.1" fill="#e9e3da"/><circle cx="387.5" cy="407.8" r="1.3" fill="#d6cdc1"/><circle cx="160" cy="423.7" r="1.2" fill="#8f867c"/><circle cx="215.5" cy="415" r="0.8" fill="#8f867c"/><circle cx="392" cy="357.6" r="1.3" fill="#e9e3da"/></g>
+    <path d="M70,348 A210 60 0 0 0 490,348 L490,370 A210 60 0 0 1 70,370 Z" fill="url(#vv-valec)"/>
+    <ellipse cx="280" cy="348" rx="210" ry="60" fill="#bcb3a9"/>
+    <g clip-path="url(#vv-c-posyp-v)"><ellipse cx="302.6" cy="350.1" rx="1.9" ry="0.5" fill="#f4efe8"/><ellipse cx="395.1" cy="364.9" rx="1.3" ry="0.8" fill="#8f867c"/><ellipse cx="350.8" cy="370.2" rx="1" ry="0.8" fill="#ece6dd"/><ellipse cx="303.3" cy="319.3" rx="1.2" ry="0.9" fill="#8f867c"/><ellipse cx="289.5" cy="289.3" rx="2" ry="0.6" fill="#8f867c"/><ellipse cx="394.6" cy="309.2" rx="1" ry="0.9" fill="#8f867c"/><ellipse cx="286.8" cy="315.9" rx="1" ry="0.5" fill="#8f867c"/><ellipse cx="203.6" cy="357.4" rx="1.3" ry="0.9" fill="#d6cdc1"/><ellipse cx="463.2" cy="362.5" rx="1.5" ry="0.5" fill="#f4efe8"/><ellipse cx="391.1" cy="383.4" rx="1.2" ry="0.7" fill="#d6cdc1"/><ellipse cx="254.2" cy="371.6" rx="1.8" ry="0.7" fill="#8f867c"/><ellipse cx="265.9" cy="402.7" rx="1.1" ry="0.8" fill="#f4efe8"/><ellipse cx="392.8" cy="355.4" rx="1.5" ry="0.6" fill="#d6cdc1"/><ellipse cx="254.8" cy="316.4" rx="0.9" ry="0.9" fill="#a39a8f"/><ellipse cx="196" cy="380.3" rx="2" ry="0.9" fill="#a39a8f"/><ellipse cx="259.7" cy="305.8" rx="1.3" ry="0.6" fill="#8f867c"/><ellipse cx="357.6" cy="375.5" rx="1.9" ry="0.4" fill="#ece6dd"/><ellipse cx="81.2" cy="337.2" rx="1.1" ry="0.6" fill="#a39a8f"/><ellipse cx="372.9" cy="378.1" rx="1.7" ry="0.6" fill="#a39a8f"/><ellipse cx="196.4" cy="341.1" rx="1.1" ry="0.8" fill="#8f867c"/><ellipse cx="312.4" cy="364.2" rx="2" ry="0.7" fill="#8f867c"/><ellipse cx="165.7" cy="306.2" rx="2" ry="0.5" fill="#8f867c"/><ellipse cx="240.2" cy="309.2" rx="1.6" ry="0.7" fill="#8f867c"/><ellipse cx="179" cy="366.4" rx="1.4" ry="0.6" fill="#f4efe8"/><ellipse cx="170" cy="397.2" rx="1" ry="0.8" fill="#f4efe8"/><ellipse cx="421.1" cy="380.5" rx="1.8" ry="0.9" fill="#d6cdc1"/><ellipse cx="397.2" cy="331.6" rx="1.4" ry="0.6" fill="#ece6dd"/><ellipse cx="375.8" cy="349.4" rx="1" ry="0.8" fill="#ece6dd"/><ellipse cx="128.9" cy="323.9" rx="1.5" ry="0.7" fill="#8f867c"/><ellipse cx="122.2" cy="381.1" rx="1.9" ry="0.8" fill="#ece6dd"/><ellipse cx="374.2" cy="310.8" rx="2" ry="0.7" fill="#ece6dd"/><ellipse cx="94.3" cy="346.2" rx="1.2" ry="0.5" fill="#f4efe8"/><ellipse cx="439.4" cy="365.1" rx="0.8" ry="0.6" fill="#f4efe8"/><ellipse cx="198.7" cy="384.4" rx="1.5" ry="0.5" fill="#8f867c"/><ellipse cx="121.6" cy="384.1" rx="1.3" ry="0.9" fill="#8f867c"/><ellipse cx="141.7" cy="343.3" rx="1.3" ry="0.6" fill="#a39a8f"/><ellipse cx="178.4" cy="338.8" rx="1.4" ry="0.5" fill="#d6cdc1"/><ellipse cx="430.2" cy="336.9" rx="1.9" ry="0.7" fill="#f4efe8"/><ellipse cx="87.7" cy="335.7" rx="1.4" ry="0.4" fill="#ece6dd"/><ellipse cx="248.6" cy="392.4" rx="0.9" ry="0.5" fill="#d6cdc1"/><ellipse cx="302.4" cy="378.2" rx="1.5" ry="0.8" fill="#a39a8f"/><ellipse cx="279.7" cy="296" rx="1" ry="0.8" fill="#f4efe8"/><ellipse cx="333.4" cy="331" rx="1.9" ry="0.6" fill="#f4efe8"/><ellipse cx="283.4" cy="403.8" rx="1.6" ry="0.6" fill="#d6cdc1"/><ellipse cx="460.5" cy="334.5" rx="1.8" ry="0.4" fill="#ece6dd"/><ellipse cx="241.5" cy="335.1" rx="1.7" ry="0.8" fill="#d6cdc1"/><ellipse cx="162" cy="317.7" rx="2" ry="0.7" fill="#a39a8f"/><ellipse cx="368.1" cy="367.6" rx="1.6" ry="0.8" fill="#d6cdc1"/><ellipse cx="440.5" cy="332" rx="1.2" ry="0.6" fill="#f4efe8"/><ellipse cx="382" cy="358.6" rx="1.8" ry="0.4" fill="#a39a8f"/><ellipse cx="140.5" cy="361.2" rx="1.8" ry="0.7" fill="#a39a8f"/><ellipse cx="283.6" cy="356.6" rx="1" ry="0.6" fill="#f4efe8"/><ellipse cx="411.1" cy="316.8" rx="1.9" ry="0.7" fill="#a39a8f"/><ellipse cx="470" cy="327.5" rx="1.1" ry="0.5" fill="#a39a8f"/><ellipse cx="318" cy="371.9" rx="1.3" ry="0.4" fill="#f4efe8"/><ellipse cx="424" cy="374.6" rx="0.8" ry="0.8" fill="#d6cdc1"/><ellipse cx="218.2" cy="341.7" rx="1.5" ry="0.4" fill="#8f867c"/><ellipse cx="345.5" cy="397.9" rx="1.2" ry="0.5" fill="#f4efe8"/><ellipse cx="197.4" cy="294.6" rx="1.5" ry="0.5" fill="#d6cdc1"/><ellipse cx="254.9" cy="297.2" rx="2" ry="0.7" fill="#d6cdc1"/><ellipse cx="219.9" cy="401.1" rx="1.1" ry="0.8" fill="#a39a8f"/><ellipse cx="205.6" cy="321.7" rx="1.2" ry="0.8" fill="#8f867c"/><ellipse cx="261.9" cy="321.2" rx="2" ry="0.4" fill="#d6cdc1"/><ellipse cx="468" cy="341.4" rx="1.1" ry="0.4" fill="#d6cdc1"/><ellipse cx="216.6" cy="340" rx="1.2" ry="0.6" fill="#f4efe8"/><ellipse cx="187.3" cy="296.3" rx="1.2" ry="0.4" fill="#ece6dd"/><ellipse cx="227.8" cy="361.9" rx="1.3" ry="0.6" fill="#f4efe8"/><ellipse cx="264" cy="303.6" rx="1.4" ry="0.7" fill="#f4efe8"/><ellipse cx="206" cy="325.8" rx="1.2" ry="0.7" fill="#d6cdc1"/><ellipse cx="211.7" cy="396.6" rx="2" ry="0.7" fill="#ece6dd"/><ellipse cx="316.2" cy="320.9" rx="1.4" ry="0.6" fill="#8f867c"/><ellipse cx="371.5" cy="352.5" rx="1.3" ry="0.9" fill="#f4efe8"/><ellipse cx="463.6" cy="343" rx="1" ry="0.8" fill="#ece6dd"/><ellipse cx="357.2" cy="382" rx="1.7" ry="0.6" fill="#f4efe8"/><ellipse cx="198.2" cy="309.9" rx="1.7" ry="0.8" fill="#ece6dd"/><ellipse cx="123.3" cy="347.8" rx="1.8" ry="0.9" fill="#ece6dd"/><ellipse cx="382.8" cy="312.6" rx="1" ry="0.4" fill="#f4efe8"/><ellipse cx="119.6" cy="322.7" rx="1.7" ry="0.8" fill="#a39a8f"/><ellipse cx="356.5" cy="343" rx="1.9" ry="0.6" fill="#a39a8f"/><ellipse cx="90.9" cy="351.5" rx="1.7" ry="0.8" fill="#a39a8f"/><ellipse cx="248.1" cy="357.8" rx="1.7" ry="0.4" fill="#a39a8f"/><ellipse cx="302.4" cy="341.7" rx="1.5" ry="0.6" fill="#ece6dd"/><ellipse cx="129" cy="321.1" rx="0.8" ry="0.6" fill="#a39a8f"/><ellipse cx="329.8" cy="395.4" rx="1.2" ry="0.5" fill="#ece6dd"/><ellipse cx="96.2" cy="346.2" rx="1.9" ry="0.5" fill="#8f867c"/><ellipse cx="310" cy="364.2" rx="1.2" ry="0.8" fill="#a39a8f"/><ellipse cx="206.6" cy="336.2" rx="1.1" ry="0.6" fill="#d6cdc1"/><ellipse cx="445.1" cy="320.4" rx="1.4" ry="0.5" fill="#8f867c"/><ellipse cx="183.6" cy="344.6" rx="1.9" ry="0.5" fill="#ece6dd"/><ellipse cx="121.4" cy="320.3" rx="2" ry="0.4" fill="#a39a8f"/><ellipse cx="208.2" cy="306.2" rx="0.9" ry="0.8" fill="#8f867c"/><ellipse cx="330" cy="405" rx="1.3" ry="0.5" fill="#ece6dd"/><ellipse cx="380" cy="326.9" rx="0.9" ry="0.5" fill="#8f867c"/><ellipse cx="171.5" cy="377.9" rx="1.4" ry="0.9" fill="#d6cdc1"/><ellipse cx="328.3" cy="380.6" rx="1.3" ry="0.5" fill="#8f867c"/><ellipse cx="222.5" cy="320.8" rx="1.8" ry="0.7" fill="#f4efe8"/><ellipse cx="208.9" cy="376.5" rx="1.3" ry="0.6" fill="#8f867c"/><ellipse cx="380.5" cy="328.6" rx="1.2" ry="0.7" fill="#8f867c"/><ellipse cx="266" cy="293.7" rx="1.7" ry="0.6" fill="#a39a8f"/><ellipse cx="141.6" cy="314.5" rx="1.3" ry="0.4" fill="#8f867c"/><ellipse cx="161.3" cy="334.5" rx="1.2" ry="0.5" fill="#f4efe8"/><ellipse cx="104.2" cy="323.2" rx="1.1" ry="0.7" fill="#f4efe8"/><ellipse cx="164.2" cy="354.3" rx="1.5" ry="0.9" fill="#ece6dd"/><ellipse cx="420.4" cy="317.9" rx="1.3" ry="0.4" fill="#f4efe8"/><ellipse cx="94.8" cy="329.5" rx="1.4" ry="0.7" fill="#a39a8f"/><ellipse cx="427.1" cy="356.5" rx="1.5" ry="0.7" fill="#a39a8f"/><ellipse cx="351.9" cy="359" rx="1.3" ry="0.9" fill="#8f867c"/><ellipse cx="390.6" cy="387" rx="1.7" ry="0.7" fill="#ece6dd"/><ellipse cx="166.9" cy="352.7" rx="0.9" ry="0.7" fill="#f4efe8"/><ellipse cx="368" cy="387.4" rx="1.7" ry="0.4" fill="#f4efe8"/><ellipse cx="298.9" cy="321.6" rx="1.9" ry="0.8" fill="#8f867c"/><ellipse cx="305" cy="327.4" rx="1.8" ry="0.5" fill="#f4efe8"/><ellipse cx="218" cy="397.8" rx="1.3" ry="0.6" fill="#d6cdc1"/><ellipse cx="259.1" cy="311.6" rx="1.5" ry="0.5" fill="#8f867c"/><ellipse cx="239.1" cy="397.7" rx="2" ry="0.5" fill="#ece6dd"/><ellipse cx="363.2" cy="310.6" rx="1.6" ry="0.8" fill="#d6cdc1"/><ellipse cx="213.8" cy="302.9" rx="1.2" ry="0.7" fill="#8f867c"/><ellipse cx="219.8" cy="392.5" rx="1.8" ry="0.9" fill="#f4efe8"/><ellipse cx="276.5" cy="299.6" rx="1.6" ry="0.4" fill="#a39a8f"/><ellipse cx="203.9" cy="401" rx="2" ry="0.8" fill="#a39a8f"/><ellipse cx="364.3" cy="344.6" rx="1" ry="0.4" fill="#f4efe8"/><ellipse cx="163.3" cy="370.6" rx="1.5" ry="0.8" fill="#ece6dd"/><ellipse cx="258.3" cy="395.8" rx="0.8" ry="0.6" fill="#ece6dd"/><ellipse cx="162.3" cy="372.1" rx="0.9" ry="0.9" fill="#a39a8f"/><ellipse cx="290.6" cy="362.9" rx="1.1" ry="0.5" fill="#d6cdc1"/><ellipse cx="208.1" cy="377.2" rx="1.2" ry="0.6" fill="#a39a8f"/><ellipse cx="426.4" cy="354.3" rx="1.5" ry="0.5" fill="#f4efe8"/><ellipse cx="147.2" cy="343.5" rx="1.2" ry="0.8" fill="#8f867c"/><ellipse cx="276.1" cy="322.8" rx="2" ry="0.5" fill="#d6cdc1"/><ellipse cx="308.4" cy="303.9" rx="1.5" ry="0.6" fill="#ece6dd"/><ellipse cx="90.1" cy="326.6" rx="2" ry="0.7" fill="#f4efe8"/><ellipse cx="243.7" cy="365.1" rx="1.3" ry="0.8" fill="#d6cdc1"/><ellipse cx="279.8" cy="344.5" rx="1.9" ry="0.9" fill="#a39a8f"/><ellipse cx="244.7" cy="323.5" rx="1.4" ry="0.4" fill="#8f867c"/><ellipse cx="243.4" cy="339.5" rx="1.4" ry="0.5" fill="#8f867c"/><ellipse cx="352.5" cy="393.5" rx="1.3" ry="0.9" fill="#ece6dd"/><ellipse cx="296.1" cy="350.5" rx="0.9" ry="0.8" fill="#ece6dd"/><ellipse cx="156.7" cy="367.6" rx="1.7" ry="0.8" fill="#f4efe8"/><ellipse cx="340.9" cy="354.1" rx="1.2" ry="0.5" fill="#8f867c"/><ellipse cx="433.2" cy="325.3" rx="1.4" ry="0.7" fill="#f4efe8"/><ellipse cx="461.9" cy="366.2" rx="1.7" ry="0.8" fill="#ece6dd"/><ellipse cx="441.7" cy="328.8" rx="1.4" ry="0.5" fill="#f4efe8"/><ellipse cx="396.5" cy="367.7" rx="1.5" ry="0.5" fill="#ece6dd"/><ellipse cx="93.4" cy="329.2" rx="0.8" ry="0.4" fill="#a39a8f"/><ellipse cx="389.1" cy="315.7" rx="1.1" ry="0.4" fill="#ece6dd"/><ellipse cx="356.5" cy="331.3" rx="1.5" ry="0.8" fill="#a39a8f"/><ellipse cx="252.2" cy="393.3" rx="1.1" ry="0.7" fill="#a39a8f"/><ellipse cx="203.8" cy="299.9" rx="1.4" ry="0.8" fill="#d6cdc1"/><ellipse cx="297.7" cy="368.5" rx="1.6" ry="0.5" fill="#8f867c"/><ellipse cx="141.3" cy="358.4" rx="1.3" ry="0.4" fill="#ece6dd"/><ellipse cx="329.5" cy="353.4" rx="1.7" ry="0.6" fill="#8f867c"/><ellipse cx="393.9" cy="346.5" rx="1.3" ry="0.4" fill="#a39a8f"/><ellipse cx="214.4" cy="358.1" rx="1" ry="0.8" fill="#8f867c"/><ellipse cx="299.7" cy="294.6" rx="1.4" ry="0.7" fill="#ece6dd"/><ellipse cx="315.5" cy="386.2" rx="1.6" ry="0.5" fill="#ece6dd"/><ellipse cx="386.5" cy="344.2" rx="1.6" ry="0.7" fill="#f4efe8"/><ellipse cx="419" cy="311.9" rx="1.3" ry="0.6" fill="#ece6dd"/><ellipse cx="146.6" cy="353.1" rx="2" ry="0.5" fill="#a39a8f"/><ellipse cx="279.6" cy="290.9" rx="1.4" ry="0.8" fill="#a39a8f"/><ellipse cx="130.9" cy="325.2" rx="1.6" ry="0.6" fill="#f4efe8"/><ellipse cx="294.5" cy="363.3" rx="0.8" ry="0.5" fill="#d6cdc1"/><ellipse cx="433.2" cy="379.6" rx="1.9" ry="0.5" fill="#f4efe8"/><ellipse cx="223.7" cy="376.4" rx="1.1" ry="0.6" fill="#ece6dd"/><ellipse cx="202.3" cy="327.3" rx="1.7" ry="0.4" fill="#a39a8f"/><ellipse cx="283.6" cy="350.7" rx="1" ry="0.9" fill="#ece6dd"/><ellipse cx="363.5" cy="339.4" rx="1.2" ry="0.9" fill="#f4efe8"/><ellipse cx="433.9" cy="383.5" rx="1.4" ry="0.9" fill="#a39a8f"/><ellipse cx="437.1" cy="338.9" rx="1" ry="0.5" fill="#f4efe8"/><ellipse cx="320.3" cy="390.3" rx="0.9" ry="0.9" fill="#d6cdc1"/><ellipse cx="214" cy="330.9" rx="1.1" ry="0.8" fill="#f4efe8"/><ellipse cx="213.5" cy="304.4" rx="1.7" ry="0.7" fill="#ece6dd"/><ellipse cx="124.7" cy="331.5" rx="1.3" ry="0.8" fill="#8f867c"/><ellipse cx="414.9" cy="369.4" rx="1.4" ry="0.9" fill="#8f867c"/><ellipse cx="275.3" cy="351.3" rx="1.2" ry="0.8" fill="#a39a8f"/><ellipse cx="387.5" cy="335" rx="1" ry="0.7" fill="#8f867c"/><ellipse cx="239.2" cy="298.3" rx="1.6" ry="0.9" fill="#f4efe8"/><ellipse cx="436" cy="369.1" rx="1.1" ry="0.9" fill="#ece6dd"/><ellipse cx="468.8" cy="326" rx="1.9" ry="0.9" fill="#ece6dd"/><ellipse cx="359.9" cy="311.2" rx="1.3" ry="0.8" fill="#8f867c"/><ellipse cx="101.8" cy="368.3" rx="0.9" ry="0.7" fill="#ece6dd"/><ellipse cx="178.2" cy="326.1" rx="1" ry="0.9" fill="#8f867c"/><ellipse cx="98.7" cy="364.4" rx="1.6" ry="0.4" fill="#d6cdc1"/><ellipse cx="271.2" cy="338.5" rx="1.6" ry="0.6" fill="#8f867c"/><ellipse cx="283.2" cy="307.3" rx="1.1" ry="0.5" fill="#f4efe8"/><ellipse cx="297.5" cy="328.1" rx="1.9" ry="0.5" fill="#ece6dd"/><ellipse cx="165.3" cy="299.4" rx="1.3" ry="0.5" fill="#ece6dd"/><ellipse cx="218.1" cy="385.8" rx="1.9" ry="0.4" fill="#a39a8f"/><ellipse cx="391" cy="394.7" rx="1.9" ry="0.7" fill="#ece6dd"/><ellipse cx="287.2" cy="367.2" rx="1" ry="0.7" fill="#8f867c"/><ellipse cx="383" cy="346.3" rx="0.9" ry="0.8" fill="#8f867c"/></g>
+  </g>
+  <g class="vr" data-vrstva="3">
+    <path d="M70,334 A210 60 0 0 0 490,334 L490,348 A210 60 0 0 1 70,348 Z" fill="#1b1719"/>
+    <path d="M70,334 A210 60 0 0 0 490,334 L490,348 A210 60 0 0 1 70,348 Z" fill="url(#vv-valec)"/>
+    <ellipse cx="280" cy="334" rx="210" ry="60" fill="#231e20"/>
+  </g>
+  <g class="vr" data-vrstva="4">
+    <path d="M70,304 A210 60 0 0 0 490,304 L490,334 A210 60 0 0 1 70,334 Z" fill="#4d4549"/>
+    <path d="M70,304 A210 60 0 0 0 490,304" fill="none" stroke="#a39b9e" stroke-width="1.5"/>
+    <path d="M70,304 A210 60 0 0 0 490,304 L490,334 A210 60 0 0 1 70,334 Z" fill="url(#vv-valec)"/>
+    <ellipse cx="280" cy="304" rx="210" ry="60" fill="#2a2427"/>
+    <image href="assets/img/tex-vyvrt-metal.webp" x="70" y="244" width="420" height="120" preserveAspectRatio="none" clip-path="url(#vv-c-metal-v)"/>
+  </g>
+  <g class="vr" data-vrstva="5">
+    <path d="M70,294 A210 60 0 0 0 490,294 L490,304 A210 60 0 0 1 70,304 Z" fill="#dfe3e8" fill-opacity=".62"/>
+    <path d="M70,294 A210 60 0 0 0 490,294 L490,304 A210 60 0 0 1 70,304 Z" fill="url(#vv-valec)"/>
+    <image href="assets/img/tex-vyvrt-metal.webp" x="70" y="234" width="420" height="120" preserveAspectRatio="none" clip-path="url(#vv-c-lak-v)"/>
+    <ellipse cx="280" cy="294" rx="210" ry="60" fill="#fff" fill-opacity=".07"/>
+    <g clip-path="url(#vv-c-lak-v)"><rect class="vv-lesk" x="150" y="224" width="120" height="140" fill="#fff" fill-opacity=".2" transform="translate(560 0) skewX(-28)"/></g>
+    <path d="M70,294 A210 60 0 0 0 490,294" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/>
+  </g>
+</svg>
+        <!-- vyvrt:end -->
+        <figcaption>Jádrový vývrt metalickou podlahou. Tloušťky vrstev jsou v kresbě zvětšené.</figcaption>
+      </figure>
+      <ol class="vrstvy">
+        <li data-vrstva="1"><h3>Betonový podklad <small>broušený</small></h3><p>Pevnost v odtrhu min. 1,5 MPa, vlhkost do 4 % CM.</p></li>
+        <li data-vrstva="2"><h3>Penetrace s posypem <small>0,3 mm</small></h3><p>Zpevní podklad a zajistí přídržnost vrstev.</p></li>
+        <li data-vrstva="3"><h3>Podkladní vrstva <small>0,3 mm</small></h3><p>Sjednotí barvu a zvýrazní kresbu metaliky.</p></li>
+        <li data-vrstva="4"><h3>Metalická vrstva <small>1,5–2 mm</small></h3><p>Epoxid s metalickými pigmenty. Dekor a hloubka.</p></li>
+        <li data-vrstva="5"><h3>Uzavírací lak <small>0,1 mm</small></h3><p>Polyuretan, mat nebo lesk. Chrání proti oděru a UV.</p></li>
+      </ol>
+    </div>
+  </div>
+  <div class="obal">
+    <div class="fakta">
+      <p>Před každou zakázkou měříme vlhkost a pevnost podkladu.</p>
+      <p>Pochozí po 24 hodinách, plně zatížitelná po 7 dnech.</p>
+    </div>
+  </div>
+</section>
+
+<!-- POSTUP -->
+<section class="sekce sekce--papir" id="postup">
+  <div class="obal">
+    <div class="zahlavi">
+      <h2>Od prohlídky <br>po předání.</h2>
+      <p>U každé podlahy postupujeme stejně. Liší se jen skladba a počet dní na stavbě.</p>
+    </div>
+    <div class="kroky__tok" aria-hidden="true"><i id="tok"></i></div>
+    <ol class="kroky">
+      <li><h3>Prohlídka a měření</h3><p>Přijedeme, změříme plochu a ověříme vlhkost a pevnost podkladu.</p></li>
+      <li><h3>Návrh a vzorky</h3><p>Odstín vybíráte na fyzických vzorcích, ne na monitoru. Nabídku dostanete s rozpisem vrstev.</p></li>
+      <li><h3>Příprava podkladu</h3><p>Diamantové broušení, opravy trhlin a penetrace. Na přípravě stojí životnost podlahy.</p></li>
+      <li><h3>Pokládka</h3><p>Lití a dokončení vrstev při hlídané teplotě a vlhkosti. Byt nebo garáž obvykle za 3 až 5 dní.</p></li>
+      <li><h3>Předání</h3><p>Předávací protokol, záruční list a návod na údržbu.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- REALIZACE -->
+<section class="sekce sekce--bila" id="realizace">
+  <div class="obal">
+    <div class="zahlavi">
+      <h2>Realizace</h2>
+      <p>Fotky prvních zakázek sem doplníme. Do té doby ukazujeme povrchy a odstíny na ilustracích.</p>
+    </div>
+    <div class="ukazky">
+      <figure class="ukazka ukazka--velka">
+        <div class="obr obr--lesk" data-lesk><img src="assets/img/ukazka-obyvak.webp" srcset="assets/img/ukazka-obyvak-m.webp 800w, assets/img/ukazka-obyvak.webp 1536w" sizes="(max-width: 860px) 100vw, 45vw" width="1536" height="1024" alt="Ilustrace: světlá metalická podlaha v obývacím pokoji" loading="lazy"><span class="lesk"></span></div>
+        <figcaption><strong>Obývací prostor</strong><span>Metalická, odstín Perla</span></figcaption>
+      </figure>
+      <figure class="ukazka">
+        <div class="obr"><img src="assets/img/ukazka-garaz.webp" srcset="assets/img/ukazka-garaz-m.webp 520w, assets/img/ukazka-garaz.webp 960w" sizes="(max-width: 860px) 50vw, 22vw" width="960" height="720" alt="Ilustrace: šedý epoxid se vsypem v garáži" loading="lazy"></div>
+        <figcaption><strong>Garáž</strong><span>Epoxid s vsypem</span></figcaption>
+      </figure>
+      <figure class="ukazka">
+        <div class="obr obr--lesk" data-lesk><img src="assets/img/ukazka-showroom.webp" srcset="assets/img/ukazka-showroom-m.webp 520w, assets/img/ukazka-showroom.webp 960w" sizes="(max-width: 860px) 50vw, 22vw" width="960" height="720" alt="Ilustrace: tmavá metalická podlaha v prázdném showroomu" loading="lazy"><span class="lesk"></span></div>
+        <figcaption><strong>Showroom</strong><span>Metalická, Grafit</span></figcaption>
+      </figure>
+      <figure class="ukazka">
+        <div class="obr"><img src="assets/img/ukazka-kancelar.webp" srcset="assets/img/ukazka-kancelar-m.webp 520w, assets/img/ukazka-kancelar.webp 960w" sizes="(max-width: 860px) 50vw, 22vw" width="960" height="720" alt="Ilustrace: matná polyuretanová podlaha v kanceláři" loading="lazy"></div>
+        <figcaption><strong>Kancelář</strong><span>Polyuretan, mat</span></figcaption>
+      </figure>
+      <figure class="ukazka">
+        <div class="obr obr--lesk" data-lesk><img src="assets/img/ukazka-recepce.webp" srcset="assets/img/ukazka-recepce-m.webp 520w, assets/img/ukazka-recepce.webp 960w" sizes="(max-width: 860px) 50vw, 22vw" width="960" height="720" alt="Ilustrace: metalická podlaha před recepčním pultem" loading="lazy"><span class="lesk"></span></div>
+        <figcaption><strong>Recepce</strong><span>Metalická, Kouř</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- POPTÁVKA -->
+<section class="sekce sekce--grafit" id="kontakt">
+  <div class="obal poptavka">
+    <div class="poptavka__uvod">
+      <h2>Pošlete nám <br>pár údajů.</h2>
+      <p>Ozveme se do 24 hodin. Stačí přibližná plocha a fotka podkladu, na prohlídku přijedeme se vzorky.</p>
+      <dl class="kontakty">
+        <div><dt>Telefon</dt><dd><a class="zast" href="tel:+420000000000" title="Zástupný údaj">+420 000 000 000</a></dd></div>
+        <div><dt>E-mail</dt><dd><a class="zast" href="mailto:info@struttura.cz" title="Zástupný údaj">info@struttura.cz</a></dd></div>
+        <div><dt>Sídlo</dt><dd>Brno</dd></div>
+        <div><dt>Působnost</dt><dd>Brno a okolí, větší zakázky po celé ČR</dd></div>
+      </dl>
+    </div>
+    <form class="formular" id="formular" novalidate>
+      <div class="pole">
+        <label for="f-jmeno">Jméno a příjmení</label>
+        <input id="f-jmeno" name="jmeno" type="text" autocomplete="name" required>
+        <p class="chyba" id="e-jmeno" hidden>Napište prosím své jméno.</p>
+      </div>
+      <div class="pole-rada">
+        <div class="pole">
+          <label for="f-tel">Telefon</label>
+          <input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required>
+          <p class="chyba" id="e-tel" hidden>Bez telefonu se vám neozveme. Doplňte ho prosím.</p>
+        </div>
+        <div class="pole">
+          <label for="f-mail">E-mail</label>
+          <input id="f-mail" name="email" type="email" autocomplete="email" placeholder="vas@email.cz">
+          <p class="chyba" id="e-mail" hidden>Tahle adresa nevypadá úplně. Zkontrolujte ji prosím.</p>
+        </div>
+      </div>
+      <fieldset class="pole cipy">
+        <legend>Typ prostoru</legend>
+        <div class="cipy__in">
+          <label><input type="radio" name="prostor" value="Byt"><span>Byt</span></label>
+          <label><input type="radio" name="prostor" value="Rodinný dům" checked><span>Rodinný dům</span></label>
+          <label><input type="radio" name="prostor" value="Garáž"><span>Garáž</span></label>
+          <label><input type="radio" name="prostor" value="Komerční prostor"><span>Komerční prostor</span></label>
+        </div>
+      </fieldset>
+      <div class="pole pole--jednotka">
+        <label for="f-plocha">Přibližná plocha</label>
+        <input id="f-plocha" name="plocha" type="text" inputmode="decimal" aria-describedby="j-plocha">
+        <span class="jednotka" id="j-plocha">m²</span>
+      </div>
+      <div class="pole">
+        <label for="f-zprava">Zpráva</label>
+        <textarea id="f-zprava" name="zprava" rows="3" placeholder="Co je teď na podlaze, kdy chcete začít"></textarea>
+      </div>
+      <label class="fotky" for="f-fotky">
+        <input id="f-fotky" name="fotky" type="file" accept="image/*" multiple>
+        <span id="fotky-text">Přiložit fotky podkladu</span>
+      </label>
+      <button class="tl tl--plny" type="submit">Odeslat poptávku</button>
+      <p class="stav" id="stav" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="pata">
+  <div class="obal">
+    <div class="rez rez--tmava" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="pata__in">
+      <nav class="pata__sloupce" aria-label="Patička">
+        <div>
+          <h2>Podlahy</h2>
+          <a href="#podlahy">Epoxidové</a>
+          <a href="#podlahy">Polyuretanové</a>
+          <a href="#podlahy">Metalické</a>
+        </div>
+        <div>
+          <h2>Firma</h2>
+          <a href="#skladba">Skladba</a>
+          <a href="#postup">Postup</a>
+          <a href="#realizace">Realizace</a>
+        </div>
+        <div>
+          <h2>Kontakt</h2>
+          <a class="zast" href="tel:+420000000000" title="Zástupný údaj">+420 000 000 000</a>
+          <a class="zast" href="mailto:info@struttura.cz" title="Zástupný údaj">info@struttura.cz</a>
+          <a class="zast" href="#kontakt" title="Zástupný odkaz, profil zatím neznáme">Instagram</a>
+        </div>
+      </nav>
+      <p class="pata__znacka">Lité podlahy od týmu <a class="zast" href="https://trimistri.cz/" title="K potvrzení: jak se má vztah ke Třem Mistrům uvádět">Tři Mistři</a>.</p>
+    </div>
+    <div class="pata__logo" role="img" aria-label="STRUTTURA"></div>
+    <div class="pata__spodek">
+      <p>© 2026 <span class="zast" title="Zástupný údaj">STRUTTURA s.r.o., IČO 000 00 000</span></p>
+      <p>Prototyp webu. Tečkovaně podtržené údaje jsou zástupné, obrázky jsou ilustrace.</p>
+      <p>Brno</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/uvod.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
