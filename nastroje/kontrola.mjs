@@ -3,7 +3,7 @@
 import { createRequire } from 'node:module';
 const require = createRequire(process.env.NODE_PATH ? process.env.NODE_PATH + '/' : import.meta.url);
 const { chromium } = require('playwright');
-const url = process.argv[2] || 'http://localhost:4173/';
+const url = process.argv[2] || 'http://localhost:4174/';
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const chyby = []; let spatne = 0;
 const hlas = (ok, co) => { if (!ok) spatne++; console.log((ok ? 'OK   ' : 'CHYBA ') + co); };
@@ -27,7 +27,7 @@ for (const [w, h, m] of [[320, 640, 1], [390, 844, 1], [768, 1024, 0], [1024, 76
   await ctx.close();
 }
 
-// 2) kontrast textů na jednobarevném podkladu (text přes shader v úvodu se posuzuje ze screenshotů)
+// 2) kontrast textů na jednobarevném podkladu (text přes fotku v úvodu a přes shader ve vzorníku se posuzuje ze screenshotů)
 {
   const { ctx, page } = await strana(1440, 900);
   await page.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += 500) { window.scrollTo({ top: y, behavior: 'instant' }); await new Promise(r => setTimeout(r, 120)); } });
@@ -39,7 +39,7 @@ for (const [w, h, m] of [[320, 640, 1], [390, 844, 1], [768, 1024, 0], [1024, 76
     const podklad = e => { const vrstvy = []; for (let n = e; n; n = n.parentElement) { const c = rgb(getComputedStyle(n).backgroundColor); if (c.a > 0) { vrstvy.push(c); if (c.a === 1) break; } } let b = { r: 255, g: 255, b: 255, a: 1 }; for (const v of vrstvy.reverse()) b = pres(v, b); return b; };
     const out = [];
     for (const e of document.querySelectorAll('body *')) {
-      if (e.closest('.uvod, svg, .skok')) continue;
+      if (e.closest('.uvod, .vzornik, svg, .skok, [aria-hidden=true]')) continue;
       const vlastni = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
       if (!vlastni) continue;
       const cs = getComputedStyle(e); if (cs.visibility === 'hidden' || cs.display === 'none' || !e.getClientRects().length) continue;
@@ -100,8 +100,8 @@ for (const [w, h, m] of [[320, 640, 1], [390, 844, 1], [768, 1024, 0], [1024, 76
   hlas(b.vOkne && b.cil && b.w >= 44 && b.h >= 44, `menu: tlačítko ${b.w}×${b.h} px je v okně a klik míří na něj`);
   await page.locator('.burger').tap(); await page.waitForTimeout(350);
   hlas(await page.evaluate(() => getComputedStyle(document.getElementById('menu')).visibility === 'visible' && document.querySelector('.burger').getAttribute('aria-expanded') === 'true'), 'menu: dotyk otevře, aria-expanded=true');
-  await page.locator('#menu a', { hasText: 'Skladba' }).tap(); await page.waitForTimeout(900);
-  hlas(await page.evaluate(() => getComputedStyle(document.getElementById('menu')).visibility === 'hidden' && Math.abs(document.getElementById('skladba').getBoundingClientRect().top - 64) < 80), 'menu: odkaz zavře menu a doveze na sekci');
+  await page.locator('#menu a', { hasText: 'Skladba' }).tap(); await page.waitForTimeout(2200); // plynulý dojezd přes dlouhou stránku
+  hlas(await page.evaluate(() => getComputedStyle(document.getElementById('menu')).visibility === 'hidden' && Math.abs(document.getElementById('skladba').getBoundingClientRect().top) < 90), 'menu: odkaz zavře menu a doveze na sekci');
   await page.focus('.burger'); await page.keyboard.press('Enter'); await page.waitForTimeout(300);
   const otevr = await page.evaluate(() => document.getElementById('hlava').classList.contains('je-otevrena'));
   await page.keyboard.press('Escape'); await page.waitForTimeout(300);
@@ -111,15 +111,25 @@ for (const [w, h, m] of [[320, 640, 1], [390, 844, 1], [768, 1024, 0], [1024, 76
   await ctx.close();
 }
 
-// 4b) varianta úvodu B a omezený pohyb: bez chyb, vývrt je složený a seznam vrstev celý čitelný
+// 4b) vzorník, lišta na mobilu a omezený pohyb
 {
   const { ctx, page } = await strana(1440, 900);
-  await page.goto(url + '?hero=b', { waitUntil: 'networkidle' }); await page.waitForTimeout(800);
-  hlas(await page.evaluate(() => document.documentElement.dataset.hero === 'b' && document.querySelector('#podlaha').width > 300), 'úvod B (?hero=b) se vykreslí');
+  await page.evaluate(() => document.getElementById('vzornik').scrollIntoView({ behavior: 'instant' })); await page.waitForTimeout(5200);
+  hlas(await page.evaluate(() => { const c = document.querySelector('#plocha'); return !!c && c.width > 300; }), 'vzornik: plocha ve WebGL se vytvoří až u sekce a vykreslí se');
+  hlas(await page.evaluate(() => document.querySelector('.typy__nahled img.je-on') && document.querySelectorAll('.typ.je-on').length === 1), 'typy podlah: právě jedna položka je aktivní a má náhled');
+  await page.evaluate(() => { const e = document.querySelectorAll('.kroky li')[3], r = e.getBoundingClientRect(); window.scrollTo({ top: r.top + scrollY + r.height / 2 - innerHeight * 0.52, behavior: 'instant' }); }); await page.waitForTimeout(500);
+  hlas(await page.evaluate(() => document.querySelectorAll('.kroky li')[3].classList.contains('je-on') && document.querySelectorAll('.postup__obr img')[3].classList.contains('je-on')), 'postup: čtvrtý krok u středu obrazovky přepne obraz v rámu');
   await ctx.close();
+  const m = await strana(390, 844, 1);
+  await m.page.evaluate(() => window.scrollTo({ top: innerHeight * 2, behavior: 'instant' })); await m.page.waitForTimeout(600);
+  const l1 = await m.page.evaluate(() => document.getElementById('lista').classList.contains('je-videt'));
+  await m.page.evaluate(() => document.getElementById('kontakt').scrollIntoView({ behavior: 'instant' })); await m.page.waitForTimeout(600);
+  const l2 = await m.page.evaluate(() => document.getElementById('lista').classList.contains('je-videt'));
+  hlas(l1 && !l2, 'mobil: lišta s poptávkou je vidět během čtení a u formuláře zmizí');
+  await m.ctx.close();
   const c2 = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   const p2 = await c2.newPage(); await p2.goto(url, { waitUntil: 'networkidle' });
-  hlas(await p2.evaluate(() => !document.querySelector('.vyvrt--zivy') && [...document.querySelectorAll('.vrstvy li')].every(li => getComputedStyle(li).opacity === '1') && [...document.querySelectorAll('#vyvrt .vr')].every(g => getComputedStyle(g).opacity === '1')), 'omezený pohyb: vývrt je složený, všech pět vrstev plně čitelných, žádný sticky scroll');
+  hlas(await p2.evaluate(() => !document.querySelector('.vyvrt--zivy') && !document.documentElement.classList.contains('anim') && [...document.querySelectorAll('.vrstvy li')].every(li => getComputedStyle(li).opacity === '1') && [...document.querySelectorAll('#vyvrt .vr')].every(g => getComputedStyle(g).opacity === '1') && getComputedStyle(document.querySelector('.hrana')).display === 'none' && !document.querySelector('.vyrok__veta .s')), 'omezený pohyb: vývrt je složený, žádné nástupy, hrany rovné, věta celá');
   await c2.close();
 }
 
@@ -127,7 +137,7 @@ for (const [w, h, m] of [[320, 640, 1], [390, 844, 1], [768, 1024, 0], [1024, 76
 {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
   const page = await ctx.newPage(); await page.goto(url, { waitUntil: 'networkidle' });
-  const skryte = await page.locator('h1, h2, h3, .typ p, .kroky p').evaluateAll(els => els.filter(e => getComputedStyle(e).opacity === '0' || getComputedStyle(e).visibility === 'hidden').length).catch(() => -1);
+  const skryte = await page.locator('h1, h2, h3, .typ p, .kroky p, .vyrok__veta, img').evaluateAll(els => els.filter(e => getComputedStyle(e).opacity === '0' || getComputedStyle(e).visibility === 'hidden').length).catch(() => -1);
   hlas(skryte === 0 || skryte === -1, 'bez JS: žádný nadpis ani text není skrytý' + (skryte === -1 ? ' (nelze vyhodnotit bez JS, viz screenshot)' : ''));
   await ctx.close();
 }

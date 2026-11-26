@@ -21,11 +21,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex, nofollow"><!-- PROTOTYP: po spuštění odstranit -->
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/hero-m.webp" media="(max-width: 700px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/hero.webp" media="(min-width: 701px)" fetchpriority="high">
 <link rel="stylesheet" href="assets/styl.css">
-<!-- Úvod má dvě varianty k výběru: výchozí A (interiér), ?hero=b (pohled shora). Po výběru druhou smazat. -->
-<script>document.documentElement.classList.add('js');document.documentElement.dataset.hero=/[?&]hero=b\b/.test(location.search)?'b':'a'</script>
+<script>document.documentElement.classList.add('js')</script>
 <!-- Strukturovaná data: jen údaje, které jsou na stránce. Telefon, adresa a IČO se doplní, až budou známé. -->
 <script type="application/ld+json">
 {
@@ -70,10 +71,10 @@
     <a class="logo" href="#uvod" aria-label="STRUTTURA, na začátek stránky"><span></span></a>
     <nav class="menu" id="menu" aria-label="Hlavní">
       <a href="#podlahy">Podlahy</a>
+      <a href="#vzornik">Vzorník</a>
       <a href="#skladba">Skladba</a>
       <a href="#postup">Postup</a>
       <a href="#realizace">Realizace</a>
-      <a href="#kontakt">Kontakt</a>
     </nav>
     <a class="hlava__tel zast" href="tel:+420000000000" title="Zástupný údaj">+420 000 000 000</a>
     <a class="tl tl--obrys hlava__cta" href="#kontakt">Poptat realizaci</a>
@@ -83,75 +84,118 @@
 
 <main id="obsah">
 
-<!-- ÚVOD -->
+<!-- ÚVOD: nápis stojí na patě stěny a zrcadlí se v podlaze. Další plocha přes něj přiteče. -->
+<div class="predel">
 <section class="uvod" id="uvod">
-  <div class="uvod__scena" aria-hidden="true">
-    <canvas id="podlaha"></canvas>
-  </div>
+  <picture class="uvod__foto">
+    <source media="(max-width: 700px)" srcset="assets/img/hero-m.webp" width="941" height="1672">
+    <img src="assets/img/hero.webp" width="1672" height="941" alt="Ilustrace: prázdný prostor s tmavou metalickou litou podlahou, ve které se odráží nízké slunce" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="uvod__stin" aria-hidden="true"></div>
   <div class="obal uvod__in">
+    <h1 class="uvod__titul"><span class="r"><span>Podlaha</span></span> <span class="r"><span>z&nbsp;jednoho kusu.</span></span></h1>
+    <p class="uvod__odraz" aria-hidden="true"><span>Podlaha</span> <span>z&nbsp;jednoho kusu.</span></p>
     <div class="uvod__text">
-      <h1>Podlaha <br>z&nbsp;jednoho kusu.</h1>
       <p class="uvod__perex">Epoxidové, polyuretanové a metalické lité podlahy pro domy, byty, showroomy a garáže. Připravíme podklad, navrhneme skladbu a předáme hotovou podlahu.</p>
       <div class="uvod__akce">
         <a class="tl tl--plny" href="#kontakt">Poptat realizaci</a>
         <a class="odkaz" href="#podlahy">Typy podlah</a>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- VÝROK -->
+<section class="sekce sekce--krida vyrok" id="bez-spar">
+  <svg class="hrana" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100H100V100H0Z"/></svg>
+  <div class="obal vyrok__in">
+    <div class="vyrok__text">
+      <h2><span class="r"><span>Bez spár,</span></span> <span class="r"><span>prahů a&nbsp;lišt.</span></span></h2>
+      <p class="vyrok__veta" data-inkoust>Litou podlahu neskládáme z&nbsp;dílů. Nalévá se tekutá, sama se srovná do roviny a&nbsp;vytvrdne v&nbsp;jedinou plochu, která plynule projde celým prostorem.</p>
+    </div>
+    <figure class="vyrok__obr">
+      <div class="obr" data-odkryt data-posun="0.1"><img src="assets/img/detail-metalika.webp" srcset="assets/img/detail-metalika-m.webp 640w, assets/img/detail-metalika.webp 1200w" sizes="(max-width: 860px) 100vw, 32vw" width="1200" height="1500" alt="Ilustrace: detail perleťové metalické podlahy v bočním světle" loading="lazy"></div>
+      <figcaption>Metalická podlaha zblízka. Ilustrace.</figcaption>
+    </figure>
+  </div>
+</section>
+</div>
+
+<!-- TYPY PODLAH: seznam s velkým náhledem -->
+<section class="sekce sekce--krida" id="podlahy">
+  <div class="obal">
+    <div class="zahlavi">
+      <h2><span class="r"><span>Vyberte povrch</span></span> <span class="r"><span>podle provozu.</span></span></h2>
+      <p>Každý systém skládáme podle podkladu a zátěže. Rozdíl uvidíte na fyzických vzorcích, které přivezeme na prohlídku.</p>
+    </div>
+    <div class="typy" id="typy">
+      <ul class="typy__seznam">
+        <li class="typ je-on" data-typ="0">
+          <figure class="typ__obr obr" data-odkryt><img src="assets/img/typ-epoxid.webp" srcset="assets/img/typ-epoxid-m.webp 560w, assets/img/typ-epoxid.webp 960w" sizes="100vw" width="960" height="1200" alt="Ilustrace: lesklá šedá epoxidová podlaha v garáži" loading="lazy"></figure>
+          <h3>Epoxidová</h3>
+          <p>Tvrdý, chemicky odolný povrch, který snese pojezd auta, olej i čisticí prostředky. Lesk nebo mat v odstínech RAL.</p>
+          <p class="typ__kam">Garáže, dílny, sklady, technické místnosti</p>
+        </li>
+        <li class="typ" data-typ="1">
+          <figure class="typ__obr obr" data-odkryt><img src="assets/img/typ-polyuretan.webp" srcset="assets/img/typ-polyuretan-m.webp 560w, assets/img/typ-polyuretan.webp 960w" sizes="100vw" width="960" height="1200" alt="Ilustrace: matná světlá polyuretanová podlaha v obývacím pokoji" loading="lazy"></figure>
+          <h3>Polyuretanová</h3>
+          <p>Pružnější a tišší na chůzi než epoxid, příjemná na dotek. Se světlostálým lakem nežloutne ani u&nbsp;oken.</p>
+          <p class="typ__kam">Byty, kanceláře, obchody, ordinace</p>
+        </li>
+        <li class="typ" data-typ="2">
+          <figure class="typ__obr obr" data-odkryt><img src="assets/img/typ-metalika.webp" srcset="assets/img/typ-metalika-m.webp 560w, assets/img/typ-metalika.webp 960w" sizes="100vw" width="960" height="1200" alt="Ilustrace: tmavá metalická podlaha s kresbou tekutého kovu" loading="lazy"></figure>
+          <h3>Metalická</h3>
+          <p>Epoxid s metalickými pigmenty vytváří hloubku a pohyb jako tekutý kov. Žádné dvě podlahy nejsou stejné.</p>
+          <p class="typ__kam">Obytné prostory, showroomy, recepce, bary</p>
+        </li>
+      </ul>
+      <div class="typy__nahled obr" aria-hidden="true">
+        <img class="je-on" src="assets/img/typ-epoxid.webp" width="960" height="1200" alt="" loading="lazy">
+        <img src="assets/img/typ-polyuretan.webp" width="960" height="1200" alt="" loading="lazy">
+        <img src="assets/img/typ-metalika.webp" width="960" height="1200" alt="" loading="lazy">
+      </div>
+    </div>
+    <p class="pripravujeme"><strong>Připravujeme</strong> <span>Samonivelační stěrky, anhydritové potěry a podlahové vytápění.</span></p>
+  </div>
+</section>
+
+<!-- VZORNÍK: jediná živá věc stránky, pohled shora na litou plochu -->
+<section class="vzornik" id="vzornik">
+  <svg class="hrana" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100H100V100H0Z"/></svg>
+  <div class="vzornik__scena" aria-hidden="true"><canvas id="plocha"></canvas></div>
+  <div class="obal vzornik__in">
+    <div class="vzornik__text">
+      <h2><span class="r"><span>Nalijte si</span></span> <span class="r"><span>odstín.</span></span></h2>
+      <p>Tři odstíny metaliky. Na obrazovce je to kresba, skutečný vzorek přivezeme na prohlídku a&nbsp;vyberete si ho ve světle vašeho prostoru.</p>
+    </div>
     <form class="odstin" id="odstin" aria-label="Odstín metalické podlahy v ukázce">
       <fieldset>
-        <legend>Nalijte si odstín</legend>
+        <legend>Odstín metaliky</legend>
         <div class="odstin__volby">
-          <label><input type="radio" name="odstin" value="grafit" checked><span>Grafit<i style="--c:rgba(27,23,26,.35)"></i></span></label>
-          <label><input type="radio" name="odstin" value="perla"><span>Perla<i style="--c:rgba(226,223,219,.8)"></i></span></label>
-          <label><input type="radio" name="odstin" value="kour"><span>Kouř<i style="--c:rgba(122,98,90,.6)"></i></span></label>
+          <label><input type="radio" name="odstin" value="grafit" checked><span><i style="--c:rgba(27,23,26,.35)"></i>Grafit</span></label>
+          <label><input type="radio" name="odstin" value="perla"><span><i style="--c:rgba(226,223,219,.8)"></i>Perla</span></label>
+          <label><input type="radio" name="odstin" value="kour"><span><i style="--c:rgba(122,98,90,.6)"></i>Kouř</span></label>
         </div>
       </fieldset>
     </form>
   </div>
 </section>
 
-<!-- TYPY PODLAH -->
-<section class="sekce sekce--krida" id="podlahy">
-  <div class="obal">
-    <div class="zahlavi">
-      <h2>Vyberte povrch <br>podle provozu.</h2>
-      <p>Každý systém skládáme podle podkladu a zátěže. Rozdíl uvidíte na fyzických vzorcích, které přivezeme na prohlídku.</p>
-    </div>
-    <div class="typy">
-      <article class="typ">
-        <div class="obr obr--lesk" data-lesk><img src="assets/img/typ-epoxid.webp" srcset="assets/img/typ-epoxid-m.webp 560w, assets/img/typ-epoxid.webp 960w" sizes="(max-width: 860px) 100vw, 30vw" width="960" height="1200" alt="Ilustrace: lesklá šedá epoxidová podlaha v garáži" loading="lazy"><span class="lesk"></span></div>
-        <h3>Epoxidová podlaha</h3>
-        <p>Tvrdý, chemicky odolný povrch, který snese pojezd auta, olej i čisticí prostředky. Lesk nebo mat v odstínech RAL.</p>
-        <p class="typ__kam">Garáže, dílny, sklady, technické místnosti</p>
-      </article>
-      <article class="typ">
-        <div class="obr"><img src="assets/img/typ-polyuretan.webp" srcset="assets/img/typ-polyuretan-m.webp 560w, assets/img/typ-polyuretan.webp 960w" sizes="(max-width: 860px) 100vw, 30vw" width="960" height="1200" alt="Ilustrace: matná světlá polyuretanová podlaha v obývacím pokoji" loading="lazy"></div>
-        <h3>Polyuretanová podlaha</h3>
-        <p>Pružnější a tišší na chůzi než epoxid, příjemná na dotek. Se světlostálým lakem nežloutne ani u&nbsp;oken.</p>
-        <p class="typ__kam">Byty, kanceláře, obchody, ordinace</p>
-      </article>
-      <article class="typ">
-        <div class="obr obr--lesk" data-lesk><img src="assets/img/typ-metalika.webp" srcset="assets/img/typ-metalika-m.webp 560w, assets/img/typ-metalika.webp 960w" sizes="(max-width: 860px) 100vw, 30vw" width="960" height="1200" alt="Ilustrace: tmavá metalická podlaha s kresbou tekutého kovu" loading="lazy"><span class="lesk"></span></div>
-        <h3>Metalická podlaha</h3>
-        <p>Epoxid s metalickými pigmenty vytváří hloubku a pohyb jako tekutý kov. Žádné dvě podlahy nejsou stejné.</p>
-        <p class="typ__kam">Obytné prostory, showroomy, recepce, bary</p>
-      </article>
-    </div>
-    <div class="rez" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <p class="pripravujeme"><strong>Připravujeme</strong> <span>Samonivelační stěrky, anhydritové potěry a podlahové vytápění.</span></p>
-  </div>
-</section>
-
-<!-- SKLADBA -->
-<section class="sekce sekce--hlubina" id="skladba">
-  <div class="obal">
-    <div class="zahlavi">
-      <h2>Co je pod povrchem.</h2>
-      <p>Vzhled podlahy vidíte hned. Jak dlouho vydrží, rozhoduje příprava podkladu a vrstvy pod povrchem. Takhle vypadá skladba metalické podlahy.</p>
-    </div>
-  </div>
+<!-- SKLADBA: jediná připnutá scéna -->
+<section class="sekce sekce--hlubina skladba" id="skladba">
   <div class="vyvrt" id="vyvrt">
     <div class="obal vyvrt__scena">
+      <div class="vyvrt__text">
+        <h2><span class="r"><span>Co je pod</span></span> <span class="r"><span>povrchem.</span></span></h2>
+        <p class="vyvrt__perex">Vzhled podlahy vidíte hned. Jak dlouho vydrží, rozhoduje příprava podkladu a vrstvy pod povrchem. Takhle vypadá skladba metalické podlahy.</p>
+        <ol class="vrstvy">
+          <li data-vrstva="1"><h3>Betonový podklad <small>broušený</small></h3><p>Pevnost v odtrhu min. 1,5 MPa, vlhkost do 4 % CM.</p></li>
+          <li data-vrstva="2"><h3>Penetrace s posypem <small>0,3 mm</small></h3><p>Zpevní podklad a zajistí přídržnost vrstev.</p></li>
+          <li data-vrstva="3"><h3>Podkladní vrstva <small>0,3 mm</small></h3><p>Sjednotí barvu a zvýrazní kresbu metaliky.</p></li>
+          <li data-vrstva="4"><h3>Metalická vrstva <small>1,5–2 mm</small></h3><p>Epoxid s metalickými pigmenty. Dekor a hloubka.</p></li>
+          <li data-vrstva="5"><h3>Uzavírací lak <small>0,1 mm</small></h3><p>Polyuretan, mat nebo lesk. Chrání proti oděru a UV.</p></li>
+        </ol>
+      </div>
       <figure class="vyvrt__obr">
         <!-- vyvrt:start -->
 <svg viewBox="0 150 560 540" role="img" aria-labelledby="vyvrt-popis">
@@ -204,13 +248,6 @@
         <!-- vyvrt:end -->
         <figcaption>Jádrový vývrt metalickou podlahou. Tloušťky vrstev jsou v kresbě zvětšené.</figcaption>
       </figure>
-      <ol class="vrstvy">
-        <li data-vrstva="1"><h3>Betonový podklad <small>broušený</small></h3><p>Pevnost v odtrhu min. 1,5 MPa, vlhkost do 4 % CM.</p></li>
-        <li data-vrstva="2"><h3>Penetrace s posypem <small>0,3 mm</small></h3><p>Zpevní podklad a zajistí přídržnost vrstev.</p></li>
-        <li data-vrstva="3"><h3>Podkladní vrstva <small>0,3 mm</small></h3><p>Sjednotí barvu a zvýrazní kresbu metaliky.</p></li>
-        <li data-vrstva="4"><h3>Metalická vrstva <small>1,5–2 mm</small></h3><p>Epoxid s metalickými pigmenty. Dekor a hloubka.</p></li>
-        <li data-vrstva="5"><h3>Uzavírací lak <small>0,1 mm</small></h3><p>Polyuretan, mat nebo lesk. Chrání proti oděru a UV.</p></li>
-      </ol>
     </div>
   </div>
   <div class="obal">
@@ -221,21 +258,48 @@
   </div>
 </section>
 
-<!-- POSTUP -->
+<!-- POSTUP: obraz drží, kroky projíždějí -->
 <section class="sekce sekce--papir" id="postup">
-  <div class="obal">
-    <div class="zahlavi">
-      <h2>Od prohlídky <br>po předání.</h2>
-      <p>U každé podlahy postupujeme stejně. Liší se jen skladba a počet dní na stavbě.</p>
+  <svg class="hrana" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100H100V100H0Z"/></svg>
+  <div class="obal postup">
+    <div class="postup__ram" aria-hidden="true">
+      <div class="postup__obr obr">
+        <img class="je-on" src="assets/img/postup-1.webp" width="1024" height="1280" alt="" loading="lazy">
+        <img src="assets/img/postup-2.webp" width="1024" height="1280" alt="" loading="lazy">
+        <img src="assets/img/postup-3.webp" width="1024" height="1280" alt="" loading="lazy">
+        <img src="assets/img/postup-4.webp" width="1024" height="1280" alt="" loading="lazy">
+        <img src="assets/img/postup-5.webp" width="1024" height="1280" alt="" loading="lazy">
+      </div>
+      <div class="postup__tok"><i id="tok"></i></div>
     </div>
-    <div class="kroky__tok" aria-hidden="true"><i id="tok"></i></div>
-    <ol class="kroky">
-      <li><h3>Prohlídka a měření</h3><p>Přijedeme, změříme plochu a ověříme vlhkost a pevnost podkladu.</p></li>
-      <li><h3>Návrh a vzorky</h3><p>Odstín vybíráte na fyzických vzorcích, ne na monitoru. Nabídku dostanete s rozpisem vrstev.</p></li>
-      <li><h3>Příprava podkladu</h3><p>Diamantové broušení, opravy trhlin a penetrace. Na přípravě stojí životnost podlahy.</p></li>
-      <li><h3>Pokládka</h3><p>Lití a dokončení vrstev při hlídané teplotě a vlhkosti. Byt nebo garáž obvykle za 3 až 5 dní.</p></li>
-      <li><h3>Předání</h3><p>Předávací protokol, záruční list a návod na údržbu.</p></li>
-    </ol>
+    <div class="postup__text">
+      <div class="postup__zahlavi">
+        <h2><span class="r"><span>Od prohlídky</span></span> <span class="r"><span>po předání.</span></span></h2>
+        <p>U každé podlahy postupujeme stejně. Liší se jen skladba a počet dní na stavbě.</p>
+      </div>
+      <ol class="kroky">
+        <li class="je-on">
+          <figure class="krok__obr obr" data-odkryt><img src="assets/img/postup-1-m.webp" width="640" height="800" alt="Ilustrace: měření vlhkosti betonového podkladu" loading="lazy"></figure>
+          <h3>Prohlídka a měření</h3><p>Přijedeme, změříme plochu a ověříme vlhkost a pevnost podkladu.</p>
+        </li>
+        <li>
+          <figure class="krok__obr obr" data-odkryt><img src="assets/img/postup-2-m.webp" width="640" height="800" alt="Ilustrace: vzorky litých podlah na stole" loading="lazy"></figure>
+          <h3>Návrh a vzorky</h3><p>Odstín vybíráte na fyzických vzorcích, ne na monitoru. Nabídku dostanete s rozpisem vrstev.</p>
+        </li>
+        <li>
+          <figure class="krok__obr obr" data-odkryt><img src="assets/img/postup-3-m.webp" width="640" height="800" alt="Ilustrace: diamantové broušení betonového podkladu" loading="lazy"></figure>
+          <h3>Příprava podkladu</h3><p>Diamantové broušení, opravy trhlin a penetrace. Na přípravě stojí životnost podlahy.</p>
+        </li>
+        <li>
+          <figure class="krok__obr obr" data-odkryt><img src="assets/img/postup-4-m.webp" width="640" height="800" alt="Ilustrace: roztahování metalické pryskyřice zubovou stěrkou" loading="lazy"></figure>
+          <h3>Pokládka</h3><p>Lití a dokončení vrstev při hlídané teplotě a vlhkosti. Byt nebo garáž obvykle za 3 až 5 dní.</p>
+        </li>
+        <li>
+          <figure class="krok__obr obr" data-odkryt><img src="assets/img/postup-5-m.webp" width="640" height="800" alt="Ilustrace: hotová metalická podlaha v prázdném pokoji" loading="lazy"></figure>
+          <h3>Předání</h3><p>Předávací protokol, záruční list a návod na údržbu.</p>
+        </li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -243,99 +307,104 @@
 <section class="sekce sekce--bila" id="realizace">
   <div class="obal">
     <div class="zahlavi">
-      <h2>Realizace</h2>
+      <h2><span class="r"><span>Realizace</span></span></h2>
       <p>Fotky prvních zakázek sem doplníme. Do té doby ukazujeme povrchy a odstíny na ilustracích.</p>
     </div>
     <div class="ukazky">
-      <figure class="ukazka ukazka--velka">
-        <div class="obr obr--lesk" data-lesk><img src="assets/img/ukazka-obyvak.webp" srcset="assets/img/ukazka-obyvak-m.webp 800w, assets/img/ukazka-obyvak.webp 1536w" sizes="(max-width: 860px) 100vw, 45vw" width="1536" height="1024" alt="Ilustrace: světlá metalická podlaha v obývacím pokoji" loading="lazy"><span class="lesk"></span></div>
+      <figure class="ukazka ukazka--a">
+        <div class="obr" data-odkryt data-posun="0.06"><img src="assets/img/ukazka-obyvak.webp" srcset="assets/img/ukazka-obyvak-m.webp 800w, assets/img/ukazka-obyvak.webp 1536w" sizes="(max-width: 860px) 100vw, 62vw" width="1536" height="1024" alt="Ilustrace: světlá metalická podlaha v obývacím pokoji" loading="lazy"></div>
         <figcaption><strong>Obývací prostor</strong><span>Metalická, odstín Perla</span></figcaption>
       </figure>
-      <figure class="ukazka">
-        <div class="obr"><img src="assets/img/ukazka-garaz.webp" srcset="assets/img/ukazka-garaz-m.webp 520w, assets/img/ukazka-garaz.webp 960w" sizes="(max-width: 860px) 50vw, 22vw" width="960" height="720" alt="Ilustrace: šedý epoxid se vsypem v garáži" loading="lazy"></div>
-        <figcaption><strong>Garáž</strong><span>Epoxid s vsypem</span></figcaption>
-      </figure>
-      <figure class="ukazka">
-        <div class="obr obr--lesk" data-lesk><img src="assets/img/ukazka-showroom.webp" srcset="assets/img/ukazka-showroom-m.webp 520w, assets/img/ukazka-showroom.webp 960w" sizes="(max-width: 860px) 50vw, 22vw" width="960" height="720" alt="Ilustrace: tmavá metalická podlaha v prázdném showroomu" loading="lazy"><span class="lesk"></span></div>
+      <figure class="ukazka ukazka--b">
+        <div class="obr" data-odkryt data-posun="0.1"><img src="assets/img/ukazka-showroom.webp" srcset="assets/img/ukazka-showroom-m.webp 520w, assets/img/ukazka-showroom.webp 1280w" sizes="(max-width: 860px) 100vw, 30vw" width="1280" height="960" alt="Ilustrace: tmavá metalická podlaha v prázdném showroomu" loading="lazy"></div>
         <figcaption><strong>Showroom</strong><span>Metalická, Grafit</span></figcaption>
       </figure>
-      <figure class="ukazka">
-        <div class="obr"><img src="assets/img/ukazka-kancelar.webp" srcset="assets/img/ukazka-kancelar-m.webp 520w, assets/img/ukazka-kancelar.webp 960w" sizes="(max-width: 860px) 50vw, 22vw" width="960" height="720" alt="Ilustrace: matná polyuretanová podlaha v kanceláři" loading="lazy"></div>
-        <figcaption><strong>Kancelář</strong><span>Polyuretan, mat</span></figcaption>
+      <figure class="ukazka ukazka--c">
+        <div class="obr" data-odkryt data-posun="0.1"><img src="assets/img/ukazka-garaz.webp" srcset="assets/img/ukazka-garaz-m.webp 520w, assets/img/ukazka-garaz.webp 1280w" sizes="(max-width: 860px) 100vw, 38vw" width="1280" height="960" alt="Ilustrace: šedý epoxid se vsypem v garáži" loading="lazy"></div>
+        <figcaption><strong>Garáž</strong><span>Epoxid s vsypem</span></figcaption>
       </figure>
-      <figure class="ukazka">
-        <div class="obr obr--lesk" data-lesk><img src="assets/img/ukazka-recepce.webp" srcset="assets/img/ukazka-recepce-m.webp 520w, assets/img/ukazka-recepce.webp 960w" sizes="(max-width: 860px) 50vw, 22vw" width="960" height="720" alt="Ilustrace: metalická podlaha před recepčním pultem" loading="lazy"><span class="lesk"></span></div>
+      <figure class="ukazka ukazka--d">
+        <div class="obr" data-odkryt data-posun="0.06"><img src="assets/img/ukazka-recepce.webp" srcset="assets/img/ukazka-recepce-m.webp 520w, assets/img/ukazka-recepce.webp 1280w" sizes="(max-width: 860px) 100vw, 54vw" width="1280" height="960" alt="Ilustrace: metalická podlaha před recepčním pultem" loading="lazy"></div>
         <figcaption><strong>Recepce</strong><span>Metalická, Kouř</span></figcaption>
       </figure>
+      <figure class="ukazka ukazka--e">
+        <div class="obr" data-odkryt data-posun="0.08"><img src="assets/img/ukazka-kancelar.webp" srcset="assets/img/ukazka-kancelar-m.webp 520w, assets/img/ukazka-kancelar.webp 1280w" sizes="(max-width: 860px) 100vw, 62vw" width="1280" height="960" alt="Ilustrace: matná polyuretanová podlaha v kanceláři" loading="lazy"></div>
+        <figcaption><strong>Kancelář</strong><span>Polyuretan, mat</span></figcaption>
+      </figure>
+      <p class="ukazky__pozn">Až budou hotové první zakázky, nahradí ilustrace fotky z nich: celek, detail a pohled shora.</p>
     </div>
   </div>
 </section>
 
 <!-- POPTÁVKA -->
 <section class="sekce sekce--grafit" id="kontakt">
-  <div class="obal poptavka">
-    <div class="poptavka__uvod">
-      <h2>Pošlete nám <br>pár údajů.</h2>
-      <p>Ozveme se do 24 hodin. Stačí přibližná plocha a fotka podkladu, na prohlídku přijedeme se vzorky.</p>
-      <dl class="kontakty">
-        <div><dt>Telefon</dt><dd><a class="zast" href="tel:+420000000000" title="Zástupný údaj">+420 000 000 000</a></dd></div>
-        <div><dt>E-mail</dt><dd><a class="zast" href="mailto:info@struttura.cz" title="Zástupný údaj">info@struttura.cz</a></dd></div>
-        <div><dt>Sídlo</dt><dd>Brno</dd></div>
-        <div><dt>Působnost</dt><dd>Brno a okolí, větší zakázky po celé ČR</dd></div>
-      </dl>
+  <svg class="hrana" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100H100V100H0Z"/></svg>
+  <div class="obal">
+    <h2 class="zaver"><span class="r"><span>Podlaha z&nbsp;jednoho kusu</span></span> <span class="r"><span>začíná prohlídkou.</span></span></h2>
+    <div class="poptavka">
+      <div class="poptavka__uvod">
+        <p>Pošlete nám pár údajů a ozveme se do 24 hodin. Stačí přibližná plocha a fotka podkladu, na prohlídku přijedeme se vzorky.</p>
+        <dl class="kontakty">
+          <div><dt>Telefon</dt><dd><a class="zast" href="tel:+420000000000" title="Zástupný údaj">+420 000 000 000</a></dd></div>
+          <div><dt>E-mail</dt><dd><a class="zast" href="mailto:info@struttura.cz" title="Zástupný údaj">info@struttura.cz</a></dd></div>
+          <div><dt>Sídlo</dt><dd>Brno</dd></div>
+          <div><dt>Působnost</dt><dd>Brno a okolí, větší zakázky po celé ČR</dd></div>
+        </dl>
+      </div>
+      <form class="formular" id="formular" novalidate>
+        <div class="pole">
+          <label for="f-jmeno">Jméno a příjmení</label>
+          <input id="f-jmeno" name="jmeno" type="text" autocomplete="name" required>
+          <p class="chyba" id="e-jmeno" hidden>Napište prosím své jméno.</p>
+        </div>
+        <div class="pole-rada">
+          <div class="pole">
+            <label for="f-tel">Telefon</label>
+            <input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required>
+            <p class="chyba" id="e-tel" hidden>Bez telefonu se vám neozveme. Doplňte ho prosím.</p>
+          </div>
+          <div class="pole">
+            <label for="f-mail">E-mail</label>
+            <input id="f-mail" name="email" type="email" autocomplete="email" placeholder="vas@email.cz">
+            <p class="chyba" id="e-mail" hidden>Tahle adresa nevypadá úplně. Zkontrolujte ji prosím.</p>
+          </div>
+        </div>
+        <fieldset class="pole cipy">
+          <legend>Typ prostoru</legend>
+          <div class="cipy__in">
+            <label><input type="radio" name="prostor" value="Byt"><span>Byt</span></label>
+            <label><input type="radio" name="prostor" value="Rodinný dům" checked><span>Rodinný dům</span></label>
+            <label><input type="radio" name="prostor" value="Garáž"><span>Garáž</span></label>
+            <label><input type="radio" name="prostor" value="Komerční prostor"><span>Komerční prostor</span></label>
+          </div>
+        </fieldset>
+        <div class="pole pole--jednotka">
+          <label for="f-plocha">Přibližná plocha</label>
+          <input id="f-plocha" name="plocha" type="text" inputmode="decimal" aria-describedby="j-plocha">
+          <span class="jednotka" id="j-plocha">m²</span>
+        </div>
+        <div class="pole">
+          <label for="f-zprava">Zpráva</label>
+          <textarea id="f-zprava" name="zprava" rows="3" placeholder="Co je teď na podlaze, kdy chcete začít"></textarea>
+        </div>
+        <label class="fotky" for="f-fotky">
+          <input id="f-fotky" name="fotky" type="file" accept="image/*" multiple>
+          <span id="fotky-text">Přiložit fotky podkladu</span>
+        </label>
+        <button class="tl tl--plny" type="submit">Odeslat poptávku</button>
+        <p class="stav" id="stav" role="status" aria-live="polite"></p>
+      </form>
     </div>
-    <form class="formular" id="formular" novalidate>
-      <div class="pole">
-        <label for="f-jmeno">Jméno a příjmení</label>
-        <input id="f-jmeno" name="jmeno" type="text" autocomplete="name" required>
-        <p class="chyba" id="e-jmeno" hidden>Napište prosím své jméno.</p>
-      </div>
-      <div class="pole-rada">
-        <div class="pole">
-          <label for="f-tel">Telefon</label>
-          <input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required>
-          <p class="chyba" id="e-tel" hidden>Bez telefonu se vám neozveme. Doplňte ho prosím.</p>
-        </div>
-        <div class="pole">
-          <label for="f-mail">E-mail</label>
-          <input id="f-mail" name="email" type="email" autocomplete="email" placeholder="vas@email.cz">
-          <p class="chyba" id="e-mail" hidden>Tahle adresa nevypadá úplně. Zkontrolujte ji prosím.</p>
-        </div>
-      </div>
-      <fieldset class="pole cipy">
-        <legend>Typ prostoru</legend>
-        <div class="cipy__in">
-          <label><input type="radio" name="prostor" value="Byt"><span>Byt</span></label>
-          <label><input type="radio" name="prostor" value="Rodinný dům" checked><span>Rodinný dům</span></label>
-          <label><input type="radio" name="prostor" value="Garáž"><span>Garáž</span></label>
-          <label><input type="radio" name="prostor" value="Komerční prostor"><span>Komerční prostor</span></label>
-        </div>
-      </fieldset>
-      <div class="pole pole--jednotka">
-        <label for="f-plocha">Přibližná plocha</label>
-        <input id="f-plocha" name="plocha" type="text" inputmode="decimal" aria-describedby="j-plocha">
-        <span class="jednotka" id="j-plocha">m²</span>
-      </div>
-      <div class="pole">
-        <label for="f-zprava">Zpráva</label>
-        <textarea id="f-zprava" name="zprava" rows="3" placeholder="Co je teď na podlaze, kdy chcete začít"></textarea>
-      </div>
-      <label class="fotky" for="f-fotky">
-        <input id="f-fotky" name="fotky" type="file" accept="image/*" multiple>
-        <span id="fotky-text">Přiložit fotky podkladu</span>
-      </label>
-      <button class="tl tl--plny" type="submit">Odeslat poptávku</button>
-      <p class="stav" id="stav" role="status" aria-live="polite"></p>
-    </form>
   </div>
 </section>
 
 </main>
 
 <footer class="pata">
+  <svg class="hrana" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100H100V100H0Z"/></svg>
   <div class="obal">
-    <div class="rez rez--tmava" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="pata__in">
+      <p class="pata__znacka">Lité podlahy od týmu <a class="zast" href="https://trimistri.cz/" title="K potvrzení: jak se má vztah ke Třem Mistrům uvádět">Tři Mistři</a>.</p>
       <nav class="pata__sloupce" aria-label="Patička">
         <div>
           <h2>Podlahy</h2>
@@ -356,7 +425,6 @@
           <a class="zast" href="#kontakt" title="Zástupný odkaz, profil zatím neznáme">Instagram</a>
         </div>
       </nav>
-      <p class="pata__znacka">Lité podlahy od týmu <a class="zast" href="https://trimistri.cz/" title="K potvrzení: jak se má vztah ke Třem Mistrům uvádět">Tři Mistři</a>.</p>
     </div>
     <div class="pata__logo" role="img" aria-label="STRUTTURA"></div>
     <div class="pata__spodek">
@@ -366,6 +434,12 @@
     </div>
   </div>
 </footer>
+
+<!-- mobil: poptávka a telefon po ruce po celou dobu -->
+<div class="lista" id="lista">
+  <a class="lista__tel zast" href="tel:+420000000000" title="Zástupný údaj">Zavolat</a>
+  <a class="tl tl--plny" href="#kontakt">Poptat realizaci</a>
+</div>
 
 <script src="assets/uvod.js" defer></script>
 <script src="assets/app.js" defer></script>
